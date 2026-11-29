@@ -63,7 +63,7 @@ header.band{background:var(--band);color:var(--band-ink)}
 .brand b{font-family:"Space Grotesk";font-size:19px;font-weight:700;letter-spacing:-.01em;display:block;line-height:1.1}
 .brand small{color:var(--band-ink-2);font-size:12.5px;display:block}
 nav.tabs{display:flex;gap:4px}
-nav.tabs button{background:transparent;border:0;color:var(--band-ink-2);padding:8px 12px;border-radius:8px;font-weight:500}
+nav.tabs button{white-space:nowrap;background:transparent;border:0;color:var(--band-ink-2);padding:8px 12px;border-radius:8px;font-weight:500}
 nav.tabs button[aria-current="page"]{background:rgba(255,255,255,.12);color:var(--band-ink)}
 nav.tabs button:hover{color:var(--band-ink)}
 
@@ -283,6 +283,121 @@ textarea.fiche{width:100%;min-height:170px;font:13px/1.5 "IBM Plex Mono",monospa
 @media (prefers-reduced-motion:no-preference){
   .btn,.scen,.choice{transition:border-color .15s,background-color .15s,filter .15s}
 }
+
+/* ===== jeu sérieux : couches visuelles ===== */
+:root{--gold:#B8901F;--gold-soft:#F6EBC8}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--gold:#E3BE58;--gold-soft:#3A3014}}
+:root[data-theme="dark"]{--gold:#E3BE58;--gold-soft:#3A3014}
+.snd{width:40px;height:40px;border-radius:10px;border:1px solid rgba(255,255,255,.22);background:transparent;color:var(--band-ink);display:grid;place-items:center;flex:none}
+.snd:hover{background:rgba(255,255,255,.1)}
+.art{display:block;width:100%;height:auto;border-radius:10px;background:var(--surface-2)}
+.scen .art{margin:-4px 0 2px}
+.topart{width:64px;height:40px;border-radius:8px;flex:none}
+/* route des 12 trimestres */
+.route{display:grid;grid-template-columns:repeat(12,1fr);align-items:center;margin:4px 0 6px;position:relative}
+.route::before{content:"";position:absolute;left:4%;right:4%;top:50%;height:3px;background:var(--pale);border-radius:2px;transform:translateY(-50%)}
+.route .rn{position:relative;justify-self:center;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font:600 11px "IBM Plex Mono",monospace;background:var(--surface);border:2px solid var(--line-2);color:var(--ink-3);z-index:1}
+.route .rn.done{background:var(--navy-2);border-color:var(--navy-2);color:#fff}
+.route .rn.now{background:var(--navy);border-color:var(--navy);color:var(--accent-ink);box-shadow:0 0 0 5px var(--accent-soft)}
+.route .rn.fail{background:var(--bad);border-color:var(--bad);color:#fff}
+.route .rn .md{position:absolute;top:-9px;right:-9px;width:16px;height:16px;border-radius:50%;background:var(--gold);border:2px solid var(--surface)}
+@media (prefers-reduced-motion:no-preference){.route .rn.now{animation:pulse 1.8s ease-in-out infinite}}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 4px var(--accent-soft)}50%{box-shadow:0 0 0 9px transparent}}
+@media (max-width:760px){.route .rn{width:22px;height:22px;font-size:9.5px}}
+/* mentor */
+.mentor{display:flex;gap:14px;align-items:flex-start;padding:14px 16px;border-radius:12px;background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--gold);margin-bottom:14px;box-shadow:var(--shadow)}
+.mentor .av{width:42px;height:42px;border-radius:50%;flex:none;background:var(--navy);color:var(--accent-ink);display:grid;place-items:center;font:700 17px "Space Grotesk"}
+.mentor .who{font-size:12px;color:var(--ink-3)}
+.mentor b.t{display:block;font-family:"Space Grotesk";font-size:15px;margin:1px 0 2px}
+.mentor p{font-size:14px;color:var(--ink-2)}
+.chip.gold{background:var(--gold-soft);color:var(--gold)}
+/* atelier de lancement */
+.steps{display:flex;gap:8px;margin:0 0 18px;flex-wrap:wrap}
+.steps .st{flex:1;min-width:150px;padding:10px 12px;border-radius:10px;background:var(--surface-2);border:1.5px solid transparent;font-size:13px;color:var(--ink-2)}
+.steps .st b{display:block;font-family:"Space Grotesk";font-size:14.5px;color:var(--ink)}
+.steps .st.on{border-color:var(--navy);background:var(--surface)}
+.steps .st.ok{opacity:.75}
+.lq{margin-bottom:18px}
+.lq h4{font-size:15px;margin-bottom:4px}
+.lq .ref{font-size:12px;color:var(--ink-3);margin-bottom:10px}
+.opts{display:grid;gap:8px}
+.opt{text-align:left;border:1.5px solid var(--line-2);border-radius:10px;padding:12px 14px;background:var(--surface);color:var(--ink);font-size:14px;line-height:1.45;display:flex;gap:10px;align-items:flex-start}
+.opt:hover:not(:disabled){border-color:var(--navy)}
+.opt .k{flex:none;width:24px;height:24px;border-radius:50%;border:1.5px solid var(--line-2);display:grid;place-items:center;font:600 12px "IBM Plex Mono"}
+.opt.sel.good{border-color:var(--good);background:var(--good-bg)}
+.opt.sel.mid{border-color:var(--warn);background:var(--warn-bg)}
+.opt.sel.bad{border-color:var(--bad);background:var(--bad-bg)}
+.opt:disabled{cursor:default}
+.opt:disabled:not(.sel){opacity:.55}
+.fb{margin-top:8px}
+.bmc{display:grid;grid-template-columns:repeat(10,1fr);grid-template-rows:auto auto auto;gap:4px;font-size:11.5px}
+.bmc .b{background:var(--surface-2);border:1px solid var(--line);border-radius:6px;padding:7px 8px;min-height:74px;color:var(--ink-2);line-height:1.35}
+.bmc .b h5{font:600 11px "IBM Plex Sans";color:var(--navy);margin:0 0 3px;text-transform:uppercase;letter-spacing:.04em}
+.bmc .b.dec{border:1.5px dashed var(--navy-2)}
+.bmc .b.fill{background:var(--surface);border:1.5px solid var(--navy)}
+@media (prefers-reduced-motion:no-preference){.bmc .b.fill{animation:pop .35s ease-out}}
+@keyframes pop{0%{transform:scale(.96)}60%{transform:scale(1.02)}100%{transform:scale(1)}}
+.b8{grid-column:1/3;grid-row:1/3}.b7{grid-column:3/5;grid-row:1}.b6{grid-column:3/5;grid-row:2}.b2{grid-column:5/7;grid-row:1/3}.b4{grid-column:7/9;grid-row:1}.b3{grid-column:7/9;grid-row:2}.b1{grid-column:9/11;grid-row:1/3}.b9{grid-column:1/6;grid-row:3}.b5{grid-column:6/11;grid-row:3}
+@media (max-width:760px){.bmc{grid-template-columns:1fr 1fr}.bmc .b{grid-column:auto!important;grid-row:auto!important;min-height:0}}
+.gauge{height:12px;border-radius:6px;background:var(--pale);overflow:hidden}
+.gauge i{display:block;height:100%;background:linear-gradient(90deg,var(--navy-2),var(--navy));border-radius:6px;transition:width .8s ease}
+.eff{display:grid;grid-template-columns:1fr auto;gap:6px 14px;font-size:14px;margin-top:10px}
+.eff b{font-family:"IBM Plex Mono";font-weight:500}
+/* modal de pitch */
+.modal-bg{position:fixed;inset:0;background:rgba(0,16,40,.62);display:grid;place-items:center;z-index:50;padding:16px}
+.modal{background:var(--surface);color:var(--ink);border-radius:16px;max-width:640px;width:100%;max-height:calc(100vh - 32px);overflow:auto;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+@media (prefers-reduced-motion:no-preference){.modal.first{animation:rise .3s ease-out}}
+@keyframes rise{from{transform:translateY(14px);opacity:0}to{transform:none;opacity:1}}
+.modal .mh{background:var(--band);color:var(--band-ink);padding:16px 20px;border-radius:16px 16px 0 0}
+.modal .mh h3{font-size:19px;margin-top:6px}
+.modal .mb{padding:18px 20px}
+.jury{display:flex;gap:10px;margin-bottom:14px;align-items:center}
+.jury span.p{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font:700 13px "Space Grotesk";color:#fff}
+.dots{display:flex;gap:6px;margin-top:8px}
+.dots i{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.3)}
+.dots i.on{background:#fff}.dots i.ok{background:var(--gold)}
+.q{font-family:"Space Grotesk";font-size:18px;font-weight:600;margin-bottom:12px}
+.stars{font-size:30px;letter-spacing:4px;color:var(--gold)}
+/* toasts et confettis */
+.toasts{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:16px;display:grid;gap:8px;z-index:60;max-width:340px}
+.toast{display:flex;gap:12px;align-items:center;background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:12px;padding:12px 14px;box-shadow:0 10px 30px rgba(0,0,0,.18)}
+@media (prefers-reduced-motion:no-preference){.toast{animation:slidein .35s ease-out}}
+@keyframes slidein{from{transform:translateX(30px);opacity:0}to{transform:none;opacity:1}}
+.toast .md{width:38px;height:38px;flex:none}
+.toast b{display:block;font-family:"Space Grotesk"}
+.toast span{font-size:12.5px;color:var(--ink-2)}
+canvas.confetti{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:70}
+/* transition de trimestre */
+.qintro{position:fixed;inset:0;z-index:55;background:var(--band);color:var(--band-ink);display:grid;place-items:center;text-align:center;cursor:pointer}
+.qintro .big{font-family:"Space Grotesk";font-size:clamp(56px,12vw,120px);font-weight:700;line-height:1}
+.qintro .sub{color:var(--band-ink-2);font-size:18px;margin-top:8px}
+.qintro .kv{display:flex;gap:24px;justify-content:center;margin-top:22px;font-family:"IBM Plex Mono";font-size:15px;flex-wrap:wrap}
+@media (prefers-reduced-motion:no-preference){.qintro{animation:fadein .25s ease-out}.qintro.out{animation:fadeout .35s ease-in forwards}.qintro .big{animation:rise .45s ease-out}}
+@keyframes fadein{from{opacity:0}}@keyframes fadeout{to{opacity:0}}
+/* badges, compétences, mémo */
+.badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.badge{display:flex;gap:10px;align-items:center;padding:10px;border-radius:10px;background:var(--surface-2)}
+.badge svg{flex:none}
+.badge b{display:block;font-size:13px;line-height:1.25}
+.badge span{font-size:11.5px;color:var(--ink-3)}
+.badge.off{opacity:.45;filter:grayscale(1)}
+.comp{display:grid;grid-template-columns:110px 1fr 44px;gap:8px 12px;align-items:center;font-size:13.5px}
+.comp b{font-family:"IBM Plex Mono";font-weight:500;text-align:right}
+.memo{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.memo .card h3{color:var(--navy);margin:4px 0 8px}
+.memo dl{margin:0}.memo dt{font-weight:600;margin-top:8px;font-size:14px}.memo dd{margin:2px 0 0;font-size:13.5px;color:var(--ink-2)}
+.memo .ingame{margin-top:10px;font-size:13px;background:var(--surface-2);border-radius:8px;padding:8px 10px}
+.evart{width:52px;height:52px;flex:none;border-radius:12px;background:var(--surface);display:grid;place-items:center;color:var(--navy)}
+@media (max-width:760px){.memo{grid-template-columns:1fr}}
+.art .a1{fill:var(--navy)}.art .a2{fill:var(--navy-2)}.art .a3{fill:var(--sky)}.art .a4{fill:var(--pale)}.art .ag{fill:var(--gold)}
+.art .as{fill:none;stroke:var(--navy);stroke-width:2;stroke-linecap:round}.art .as.gold{stroke:var(--gold)}.art .as.dash{stroke-dasharray:4 4;stroke:var(--navy-2)}.art .as.thick{stroke-width:5;stroke:var(--navy-2)}
+.art .ln{stroke:var(--sky);stroke-width:1.2;fill:none}.art .ln2{stroke:var(--navy-2);stroke-width:1;opacity:.45;fill:none}
+@media (max-width:760px){.snd{order:1}.band nav.tabs{order:2}}
+.demo-hero{display:grid;grid-template-columns:1.3fr 1fr;gap:20px;align-items:center}
+.demo-hero h2{font-size:clamp(24px,3.4vw,34px);margin:6px 0 10px}
+@media (max-width:760px){.demo-hero{grid-template-columns:1fr}}
+.stage{background:var(--band);border-radius:14px;padding:22px;color:var(--band-ink);display:grid;gap:14px;justify-items:center;text-align:center}
+.stage .jury span.p{width:46px;height:46px;font-size:15px}
 </style>
 <script>window.__STANDALONE__ = true;</script>
 </head>
@@ -296,8 +411,10 @@ textarea.fiche{width:100%;min-height:170px;font:13px/1.5 "IBM Plex Mono",monospa
     <nav class="tabs" aria-label="Sections">
       <button data-nav="play" aria-current="page">Jouer</button>
       <button data-nav="board">Classement</button>
-      <button data-nav="rules">Règles et dispositifs</button>
+      <button data-nav="memo">Mémo du cours</button>
+      <button data-nav="rules">Règles</button>
     </nav>
+    <button class="snd" id="snd" aria-pressed="true" aria-label="Sons activés" title="Activer ou couper les sons"></button>
   </div>
 </header>
 <main><div class="wrap" id="app"></div></main>
@@ -357,7 +474,7 @@ function newGame(cfg) {
   const apport = clamp(Math.round(cfg.apport), 20000, 150000);
   const s = {
     v: 1, scen: sc.id, code: String(cfg.code || 'SUD').toUpperCase(), equipe: String(cfg.equipe || '').slice(0, 40),
-    statut: cfg.statut === 'SARL' ? 'SARL' : 'AE', incub: !!cfg.incub, t: 1, phase: 'decide',
+    statut: cfg.statut === 'SARL' ? 'SARL' : 'AE', incub: !!cfg.incub, t: 1, phase: 'launch', bmc: 0.5, launch: null, badges: [], demo: null, angelPitch: null,
     cash: apport - (cfg.statut === 'SARL' ? SARL_FEES : 0), apport, savings: SAVINGS - apport, founderShare: 1,
     clients: 0, A: 0.03, quality: sc.q0, rdCum: 0, mvp: sc.protoCost === 0, interviews: 0, intvBeforeMvp: 0,
     staff: { sales: 0, tech: 0 }, founderCapMul: 1, unpaidQ: 0, maxUnpaid: 0,
@@ -513,14 +630,17 @@ function intelakaProb(s, amount) {
   if (s.mvp) p += 0.15;
   if (last && last.CA > 0) p += 0.1;
   if (s.apport >= 0.2 * amount) p += 0.1;
+  p += dossierBonus(s);
   return clamp(p, 0.1, 0.9);
 }
-function techStartProb(s) { return clamp(0.5 + (s.interviews >= 10 ? 0.2 : 0) + (s.quality >= 40 ? 0.1 : 0), 0.1, 0.9); }
-function honneurProb(s) { return clamp(0.55 + (s.clients >= 10 ? 0.15 : 0) + (s.interviews >= 20 ? 0.1 : 0), 0.1, 0.9); }
-function angelPreMoney(s) {
+function dossierBonus(s) { return 0.2 * ((s.bmc ?? 0.5) - 0.5); }
+function techStartProb(s) { return clamp(0.5 + (s.interviews >= 10 ? 0.2 : 0) + (s.quality >= 40 ? 0.1 : 0) + dossierBonus(s), 0.1, 0.9); }
+function honneurProb(s) { return clamp(0.55 + (s.clients >= 10 ? 0.15 : 0) + (s.interviews >= 20 ? 0.1 : 0) + dossierBonus(s), 0.1, 0.9); }
+function angelPreMoney(s, pitch) {
   const sc = SCEN[s.scen];
   const arr = s.clients * s.dec.sub * 12;
-  return Math.max(250000, Math.round((arr * sc.valMult * 0.8 + (s.mvp ? 150000 : 0) + s.quality * 2000) / 50000) * 50000);
+  const base = (arr * sc.valMult * 0.8 + (s.mvp ? 150000 : 0) + s.quality * 2000) * (0.9 + 0.2 * (s.bmc ?? 0.5)) * (pitch == null ? 1 : 0.75 + 0.5 * pitch);
+  return Math.max(250000, Math.round(base / 50000) * 50000);
 }
 function debtLeft(s) { return s.loans.reduce((a, l) => a + l.remaining, 0); }
 
@@ -579,12 +699,12 @@ function actHonneur(s, amount) {
   s.apps.push({ type: 'honneur', amount, p: honneurProb(s), at: s.t + 1 });
   s.log.push({ t: s.t, k: 'fin', x: `Demande de prêt d’honneur de ${fmt(amount)} déposée. Réponse au prochain trimestre.` });
 }
-function actAngel(s, invest) {
-  const pre = angelPreMoney(s);
+function actAngel(s, invest, pitch) {
+  const pre = angelPreMoney(s, pitch);
   invest = clamp(Math.round(invest / 50000) * 50000, 100000, 800000);
   const share = invest / (pre + invest);
   s.founderShare *= (1 - share); s.cash += invest; s.finThisQ += invest;
-  s.angel = { t: s.t, pre, invest, share };
+  s.angel = { t: s.t, pre, invest, share, pitch: pitch ?? null };
   addMod(s, 'aware', { add: 0.05 }, s.t, s.t);
   s.log.push({ t: s.t, k: 'fin', x: `Levée de fonds : ${fmt(invest)} pour ${(share * 100).toFixed(1).replace('.', ',')} % du capital (valorisation avant levée ${fmt(pre)}).` });
 }
@@ -662,7 +782,7 @@ function simulate(s0, det) {
   const attract = clamp(Math.pow(ref / annual, sc.elast), 0.08, 2.5);
   const qF = 0.5 + clamp(s.quality, 15, 95) / 100;
   const noise = det ? 1 : 0.8 + 0.4 * r();
-  const leads = Math.max(0, market - s.clients) * s.A * sc.conv * attract * qF * tr.dm * season * modMul(s, t, 'demand') * noise;
+  const leads = Math.max(0, market - s.clients) * s.A * sc.conv * (0.9 + 0.2 * (s.bmc ?? 0.5)) * attract * qF * tr.dm * season * modMul(s, t, 'demand') * noise;
   const intvLoad = sc.founderCap * s.founderCapMul * Math.min(0.5, d.interviews / 50);
   const salesCap = Math.max(0, sc.founderCap * s.founderCapMul - intvLoad) + d.sales * sc.salesCap + (s.partner ? 15 : 0);
   const instCap = (d.tech + 1) * sc.installCap;
@@ -671,7 +791,7 @@ function simulate(s0, det) {
   let dealC = 0;
   if (s.deal && canSell) { dealC = Math.max(0, Math.min(s.deal.clients, Math.floor(instCap - newC))); }
   const serveCap = (d.tech + 1) * sc.serveCap;
-  let churn = sc.baseChurn * (1.6 - clamp(s.quality, 15, 95) / 100) + modAdd(s, t, 'churn');
+  let churn = sc.baseChurn * (1.6 - clamp(s.quality, 15, 95) / 100) * (1.1 - 0.2 * (s.bmc ?? 0.5)) + modAdd(s, t, 'churn');
   const load = (s.clients + newC + dealC) / serveCap;
   if (load > 1) { churn += 0.2 * (load - 1); s.quality -= Math.min(10, 6 * (load - 1)); }
   churn = clamp(churn, 0.005, 0.6);
@@ -828,6 +948,7 @@ function summaryText(s) {
     `Clients actifs : ${f.clients} · CA cumulé : ${fmt(f.caTot)} · Résultat cumulé : ${fmt(f.resTot)}`,
     `Premier trimestre bénéficiaire : ${f.firstProfit ? 'T' + f.firstProfit : 'aucun'} · Emplois : ${f.jobs}`,
     `Statut final : ${s.statut === 'AE' ? 'auto-entrepreneur' : 'SARL'} · Entretiens clients : ${s.interviews}`,
+    `Atelier de lancement (canevas) : ${Math.round((s.bmc ?? 0.5) * 100)}/100 · Pitch final : ${s.demo ? s.demo.note + '/20' : 'non présenté'} · Succès : ${(s.badges || []).length}`,
     `Code de contrôle : ${resultToken(s)}`
   ].join('\n');
 }
@@ -849,7 +970,8 @@ function resultToken(s) {
   const f = finalScore(s);
   const h = s.hist.map(R => { const d = R.dec || {}; return [R.t, R.CA, R.result, R.cash, R.clients, R.newC + (R.dealC || 0), R.lost, R.churn * 1000, R.quality, d.unit, d.sub, d.mkt, d.rd, d.interviews, d.pay, d.sales, d.tech].map(v => Math.round(v || 0)); });
   const p = JSON.stringify({ e: (s.equipe || '').slice(0, 40), c: s.code, s: s.scen, v: f.value, n: f.clients, ca: Math.round(f.caTot), r: Math.round(f.resTot), ok: f.survived ? 1 : 0, fp: f.firstProfit || 0, q: s.interviews,
-    st: s.statut, fs: Math.round(f.founderShare * 1000), inc: s.incub ? 1 : 0, ap: s.apport, fin: financings(s), h });
+    st: s.statut, fs: Math.round(f.founderShare * 1000), inc: s.incub ? 1 : 0, ap: s.apport, fin: financings(s), h,
+    bm: Math.round((s.bmc ?? 0.5) * 100), pz: s.demo ? s.demo.note : -1, bd: (s.badges || []).length });
   return 'SS2.' + b64enc(p) + '.' + hashStr(TOKEN_SALT + p).toString(36);
 }
 function parseTokens(text) {
@@ -866,7 +988,537 @@ const ENGINE = { HCOLS, parseTokens, resultToken, SCEN, EVENTS, SAVINGS, newGame
   actApport, actIncub, actSARL, actIntelaka, actTechStart, actHonneur, actAngel, angelPreMoney, intelakaProb, techStartProb, honneurProb, debtLeft, truth, fmt, clamp, clone };
 if (typeof module !== 'undefined') module.exports = ENGINE;
 
+/* Start-up Sud – contenus du cours intégrés au jeu (modules II à VI) */
+
+/* ---------- Atelier de lancement : modules II (idée, client) et III (canevas) ---------- */
+const LAUNCH_STEPS = [
+  { key: 'idee', module: 'Module II', title: 'De l’idée au projet', sub: 'Formuler le problème et choisir le premier client', items: ['problem', 'segment'] },
+  { key: 'bmc', module: 'Module III', title: 'Business Model Canvas', sub: 'Construire les blocs décisifs du modèle économique', items: ['vp', 'canal', 'rev', 'part'] },
+  { key: 'dossier', module: 'Module IV', title: 'Le dossier de l’incubateur', sub: 'Votre canevas devient la base du business plan', items: [] }
+];
+const LAUNCH_Q = {
+  problem: { block: null, q: 'Comment formulez-vous le problème que votre entreprise résout ?', ref: 'Module II · 4.2 Idée ou opportunité' },
+  segment: { block: 1, q: 'Quel est votre segment de clientèle prioritaire ?', ref: 'Module II · 5.2 et Module III · 8.1' },
+  vp: { block: 2, q: 'Quelle proposition de valeur mettez-vous en avant ?', ref: 'Module III · 8.2 Value Proposition Canvas' },
+  canal: { block: 3, q: 'Par quels canaux allez-vous atteindre vos premiers clients ?', ref: 'Module III · 8.3 Canaux' },
+  rev: { block: 5, q: 'Comment allez-vous capter la valeur (flux de revenus) ?', ref: 'Module III · 7.4 et 8.5' },
+  part: { block: 8, q: 'Quels partenaires clés retenez-vous ?', ref: 'Module III · 8.8 Partenaires clés' }
+};
+const LO = (t, s, why) => ({ t, s, why });
+const LAUNCH = {
+  solar: {
+    problem: [LO('Les exploitants équipés de pompes solaires découvrent les pannes trop tard, parfois après plusieurs jours sans irrigation en plein été.', 1, 'Formulé du point de vue du client, avec une conséquence concrète : c’est testable en entretien.'),
+      LO('Nous voulons créer un boîtier connecté avec intelligence artificielle pour les pompes.', 0.3, 'C’est une solution, pas un problème : on ne sait ni qui souffre, ni de quoi.'),
+      LO('L’agriculture marocaine doit se moderniser.', 0, 'Trop vague : impossible à vérifier sur le terrain.')],
+    segment: [LO('Les exploitations de 10 à 100 ha équipées d’une pompe solaire, en Souss-Massa et Guelmim-Oued Noun.', 1, 'Précis : même besoin, même façon d’acheter, accessible à votre équipe.'),
+      LO('Tous les agriculteurs du Maroc.', 0.2, '« Tout le monde » n’est pas un segment : impossible de choisir canaux, prix et message.'),
+      LO('Les particuliers qui ont des panneaux solaires sur leur toit.', 0.4, 'Ils ont rarement une pompe d’irrigation : le problème n’est pas le leur.')],
+    vp: [LO('Une alerte SMS en moins de 15 minutes en cas de panne ou de baisse de rendement, en arabe.', 1, 'Un bénéfice concret et mesurable qui répond à la peine principale du client.'),
+      LO('Le boîtier le plus innovant du marché, basé sur l’IA.', 0.3, 'Parle de technologie, pas de ce que le client y gagne.'),
+      LO('Un boîtier moins cher que tous les concurrents.', 0.5, 'Le prix seul est un avantage fragile, facile à copier.')],
+    canal: [LO('Les installateurs de pompes, qui proposent le boîtier à la vente, et des démonstrations dans les coopératives.', 1, 'Vous touchez le client au bon moment, et il voit le produit fonctionner chez un voisin.'),
+      LO('Une campagne de publicité nationale à la télévision.', 0.2, 'Bien trop coûteux pour une cible régionale et un boîtier à 2 500 DH.'),
+      LO('Uniquement une boutique en ligne.', 0.5, 'Ces clients achètent après avoir vu le produit marcher : le terrain compte.')],
+    rev: [LO('Vente du boîtier et abonnement mensuel pour les alertes et le suivi.', 1, 'Encaissement immédiat et revenu récurrent qui couvre les coûts mensuels du service.'),
+      LO('Vente du boîtier seulement.', 0.5, 'Pas de revenu récurrent alors que SMS et serveurs coûtent chaque mois.'),
+      LO('Service gratuit financé par la publicité.', 0.1, 'Les exploitants ne forment pas une audience publicitaire suffisante.')],
+    part: [LO('Les installateurs de pompes et un opérateur télécom.', 1, 'Ils apportent l’accès aux clients et la connectivité qui vous manquent.'),
+      LO('Aucun partenaire, pour garder le contrôle.', 0.2, 'Vous devrez tout construire seul : canal, connectivité, installation.'),
+      LO('Une grande marque de boissons pour un partenariat d’image.', 0.1, 'Sans lien avec votre proposition de valeur ni vos clients.')]
+  },
+  agri: {
+    problem: [LO('Les exploitants irriguent « à l’œil » et gaspillent eau et électricité, alors que les nappes baissent.', 1, 'Un problème vécu, chiffrable et vérifiable en entretien.'),
+      LO('Nous voulons valoriser les images satellites avec du machine learning.', 0.3, 'C’est votre envie technique, pas le problème du client.'),
+      LO('Le numérique va transformer l’agriculture.', 0, 'Une tendance n’est pas un problème : impossible à tester.')],
+    segment: [LO('Les exploitations irriguées de 20 à 200 ha (agrumes, maraîchage) et les coopératives du Sud.', 1, 'Elles ont le problème, un budget et décident vite.'),
+      LO('Toutes les exploitations agricoles du Maroc.', 0.2, 'Trop large : vous ne saurez ni où aller, ni quoi dire.'),
+      LO('Les ministères et les grandes institutions publiques.', 0.4, 'Cycle d’achat long et appels d’offres : un mauvais premier client pour une jeune équipe.')],
+    vp: [LO('Savoir chaque matin quand et combien irriguer, pour économiser 15 à 25 % d’eau.', 1, 'Le bénéfice est clair et mesurable pour l’exploitant.'),
+      LO('Un tableau de bord avec 40 indicateurs satellitaires.', 0.3, 'Plus d’indicateurs ne veut pas dire plus de valeur : le client veut une décision simple.'),
+      LO('La plateforme la moins chère du marché.', 0.5, 'Avantage fragile, et les coûts d’images et de serveurs sont réels.')],
+    canal: [LO('Des démonstrations chez des exploitants leaders d’opinion, les coopératives et une banque agricole partenaire.', 1, '« Je ne crois que ce que je vois dans le champ du voisin » : le terrain convainc.'),
+      LO('Une application à télécharger, sans accompagnement.', 0.4, 'L’adoption sans accompagnement est faible chez ce segment.'),
+      LO('Des spots publicitaires sur une radio nationale.', 0.3, 'Coûteux et peu ciblé pour une offre régionale.')],
+    rev: [LO('Un abonnement annuel selon la surface, avec un mois d’essai.', 1, 'Revenu récurrent, prix lié à la valeur créée, barrière d’entrée abaissée.'),
+      LO('Une licence vendue une fois, mises à jour gratuites à vie.', 0.4, 'Vos coûts (images, serveurs) sont récurrents, pas vos revenus.'),
+      LO('Service gratuit, revenus tirés de la vente des données des exploitants.', 0.1, 'Risque légal (loi 09-08) et perte de confiance des clients.')],
+    part: [LO('Les offices agricoles régionaux, des installateurs d’irrigation et une banque agricole.', 1, 'Accès aux exploitants, prescription et financement des clients.'),
+      LO('Aucun partenaire.', 0.2, 'Vous perdez l’accès rapide aux clients et la crédibilité locale.'),
+      LO('Un influenceur national sur les réseaux sociaux.', 0.2, 'Audience large, mais pas vos clients.')]
+  },
+  maint: {
+    problem: [LO('Les unités industrielles perdent des milliers de dirhams à chaque arrêt imprévu de ligne pendant la campagne.', 1, 'Un problème coûteux, chiffrable et vécu par le client.'),
+      LO('Nous voulons appliquer la maintenance prédictive par IA.', 0.3, 'Une technologie n’est pas un problème client.'),
+      LO('L’industrie de la région manque de modernité.', 0, 'Jugement vague, impossible à tester.')],
+    segment: [LO('Les unités de traitement du poisson, conserveries et agroalimentaire de Guelmim-Oued Noun.', 1, 'Fort coût d’arrêt, saisonnalité marquée : le besoin est aigu.'),
+      LO('Toutes les entreprises du Maroc.', 0.2, 'Pas de segment, pas de stratégie commerciale possible.'),
+      LO('Les ménages, pour réparer l’électroménager.', 0.3, 'Autre métier, autre prix, autre canal : ce n’est pas votre projet.')],
+    vp: [LO('Moins d’arrêts imprévus grâce à la maintenance préventive et une intervention garantie en moins de 4 heures.', 1, 'Répond directement à la peine principale : l’arrêt de production.'),
+      LO('Des techniciens diplômés et des capteurs dernier cri.', 0.4, 'Ce sont des moyens, pas des bénéfices pour le client.'),
+      LO('Le tarif horaire le plus bas de la région.', 0.5, 'Vous attirez les clients qui achètent au prix, pas à la valeur.')],
+    canal: [LO('La prospection directe des responsables de production et les recommandations entre industriels.', 1, 'Vente B2B de confiance : rencontre directe et bouche-à-oreille.'),
+      LO('Les réseaux sociaux grand public.', 0.3, 'Vos acheteurs n’y cherchent pas un contrat de maintenance.'),
+      LO('Attendre les appels d’urgence.', 0.3, 'Vous restez un dépanneur, pas un partenaire de maintenance.')],
+    rev: [LO('Un contrat mensuel par site, avec intervention garantie.', 1, 'Revenu prévisible, et vous êtes payé pour éviter les pannes.'),
+      LO('Une facturation à l’heure, au cas par cas.', 0.5, 'Revenu irrégulier, et aucune incitation à prévenir les pannes.'),
+      LO('Gratuit la première année pour tous les clients.', 0.2, 'Votre trésorerie ne tiendra pas une année sans revenus.')],
+    part: [LO('Les fournisseurs de pièces détachées et les fabricants d’équipements.', 1, 'Pièces disponibles vite et compétences techniques renforcées.'),
+      LO('Aucun partenaire.', 0.2, 'Délais de pièces plus longs, promesse de 4 heures intenable.'),
+      LO('Un club de football local.', 0.1, 'Sans lien avec vos clients industriels.')]
+  }
+};
+/* blocs du canevas pré-remplis (non décisifs dans le jeu) */
+const BMC_FIXED = {
+  solar: { 4: 'Hotline en arabe, visite annuelle', 6: 'Firmware, algorithme d’anomalies, équipe GEII', 7: 'Assembler, installer, maintenir', 9: 'Composants, salaires, SMS et serveurs' },
+  agri: { 4: 'Prise en main, WhatsApp, bilan de saison', 6: 'Modèles calibrés, données, équipe data', 7: 'Développer, calibrer, vendre, former', 9: 'Salaires, cloud, images, terrain' },
+  maint: { 4: 'Interlocuteur dédié, rapport mensuel', 6: 'Techniciens, capteurs, stock de pièces', 7: 'Prévenir, intervenir, rendre compte', 9: 'Salaires, pièces, véhicules' }
+};
+function launchScore(ch) {
+  const keys = Object.keys(LAUNCH_Q), done = keys.filter(k => ch[k] != null);
+  if (!done.length) return 0.5;
+  return done.reduce((a, k) => a + ch[k].s, 0) / keys.length;
+}
+function applyLaunch(s, choices) {
+  const L = LAUNCH[s.scen], ch = {};
+  Object.keys(LAUNCH_Q).forEach(k => { const i = choices[k]; ch[k] = (i == null || !L[k][i]) ? null : { i, s: L[k][i].s }; });
+  const sc = launchScore(ch);
+  s.bmc = sc; s.launch = { choices, score: sc };
+  s.quality = Math.min(95, s.quality + Math.round(6 * (sc - 0.5)));
+  s.log.push({ t: 1, k: sc >= 0.75 ? 'good' : 'info', x: `Atelier de lancement à l’incubateur : canevas noté ${Math.round(sc * 100)}/100. ${sc >= 0.75 ? 'Le dossier est solide : les financeurs y seront sensibles.' : 'Le canevas comporte des points faibles qui pèseront sur la demande et les dossiers de financement.'}` });
+  return sc;
+}
+function launchEffects(sc) {
+  return [
+    ['Conversion des prospects', (0.9 + 0.2 * sc - 1) * 100],
+    ['Départs de clients', ((1.1 - 0.2 * sc) - 1) * 100],
+    ['Chances d’obtenir un financement', 0.2 * (sc - 0.5) * 100, 'pts'],
+    ['Valorisation proposée par un investisseur', ((0.9 + 0.2 * sc) - 1) * 100]
+  ];
+}
+
+/* ---------- Pitch : module VI ---------- */
+function runwayQ(s) {
+  const h = s.hist; if (h.length < 2) return null;
+  const d = [h[h.length - 2].cash - h[h.length - 1].cash];
+  if (h.length >= 3) d.push(h[h.length - 3].cash - h[h.length - 2].cash);
+  const burn = d.reduce((a, x) => a + x, 0) / d.length;
+  if (burn <= 0) return Infinity;
+  return Math.max(0, s.cash / burn);
+}
+function quarterSeuil(R) {
+  const variable = R.cogs + R.commission, tm = R.CA > 0 ? (R.CA - variable) / R.CA : 0;
+  const fixed = R.salaries + R.founders + R.mkt + (R.rd - R.subsidy) + R.rent + R.interest;
+  return tm > 0 ? fixed / tm : null;
+}
+function pitchQuestions(s, n, ctx) {
+  const sc = SCEN[s.scen], h = s.hist, R = h[h.length - 1], f = finalScore(s);
+  const churn = R ? (R.churn * 100).toFixed(1).replace('.', ',') : '0';
+  const seuil = R ? quarterSeuil(R) : null;
+  const minCash = h.length ? Math.min(...h.map(q => q.cash)) : s.cash;
+  const comp = { solar: 'les visites ponctuelles des installateurs et le « réparer quand ça casse »', agri: 'l’irrigation « à l’œil » et les plateformes étrangères en anglais', maint: 'les dépanneurs appelés en urgence et les équipes internes débordées' }[s.scen];
+  const adv = { solar: 'une alerte en moins de 15 minutes et le réseau des installateurs', agri: 'des modèles calibrés sur les cultures du Sud et un conseiller en arabe', maint: 'une intervention garantie en moins de 4 heures et des capteurs sur les machines critiques' }[s.scen];
+  const Q = [
+    { q: 'Combien de clients avez-vous aujourd’hui ?', o: [
+      LO(`${s.clients} ${sc.client} clientes, avec un taux de départ de ${churn} % par trimestre.`, 1, 'Logos : un chiffre exact, et l’indicateur qui le relativise. Le jury peut le vérifier.'),
+      LO('Plusieurs milliers d’utilisateurs nous attendent.', 0, 'Exagération invérifiable : l’ethos de l’équipe s’effondre à la première question de relance.'),
+      LO('Beaucoup, la demande est énorme.', 0.4, 'Trop vague : le jury retient que vous ne connaissez pas vos chiffres.')] },
+    { q: 'Quand êtes-vous rentables ?', o: [
+      LO(f.firstProfit ? `Nous sommes bénéficiaires depuis le trimestre T${f.firstProfit}${seuil ? ` ; notre seuil est d’environ ${fmt(seuil)} de chiffre d’affaires par trimestre` : ''}.` : `Pas encore${seuil ? ` : notre seuil est d’environ ${fmt(seuil)} de chiffre d’affaires par trimestre, pour ${fmt(R.CA)} aujourd’hui` : ''}. Nous savons combien de clients il nous manque.`, 1, 'Réponse honnête et chiffrée avec le seuil de rentabilité (module V).'),
+      LO('Dès l’année prochaine, c’est certain.', 0, 'Une certitude sans calcul : le jury y voit un manque de rigueur.'),
+      LO('La rentabilité n’est pas notre priorité pour l’instant.', 0.3, 'Possible pour une start-up financée, mais il faut alors expliquer comment vous tenez la trésorerie.')] },
+    { q: 'Qui sont vos concurrents ?', o: [
+      LO(`Surtout ${comp}. Notre différence : ${adv}.`, 1, 'Vous nommez le statu quo et un avantage concret (modules II et VI).'),
+      LO('Nous n’avons aucun concurrent.', 0, 'Toujours faux : le client résout déjà son problème d’une façon ou d’une autre.'),
+      LO('Les grandes entreprises, mais elles sont trop lentes pour nous.', 0.4, 'Ni preuve ni avantage précis.')] },
+    { q: ctx === 'angel' ? 'Que ferez-vous de notre argent ?' : 'Quel est votre prochain jalon ?', o: [
+      LO(`Recruter pour la vente et le service, financer le besoin en fonds de roulement, et atteindre ${Math.max(10, Math.round(s.clients * 1.6))} clients d’ici un an.`, 1, 'Usage des fonds précis, relié à un jalon mesurable (module IV).'),
+      LO('Nous verrons selon les opportunités.', 0, 'Le jury entend : nous n’avons pas de plan.'),
+      LO('Développer l’entreprise et faire du marketing.', 0.4, 'Trop général : combien, pour quoi, jusqu’à quel résultat ?')] },
+    { q: 'Quel est votre principal risque ?', o: [
+      LO(`La trésorerie : notre point le plus bas a été de ${fmt(minCash)}. Nous suivons une prévision trimestrielle et sécurisons les financements à l’avance.`, 1, 'Reconnaître un risque réel et montrer la parade renforce la crédibilité.'),
+      LO('Aucun, le marché est immense.', 0, 'Un projet sans risque n’existe pas : le jury doute de votre lucidité.'),
+      LO('Comme toute start-up, l’échec.', 0.3, 'Réponse générique : quel risque, et que faites-vous pour le réduire ?')] },
+    { q: 'Pourquoi votre équipe ?', o: [
+      LO(`Nous combinons électronique et données, nous avons mené ${s.interviews} entretiens sur le terrain et nous savons ce que veulent nos clients.`, 1, 'Ethos fondé sur des faits : compétences complémentaires et preuves de terrain.'),
+      LO('Parce que nous sommes très motivés.', 0.3, 'La motivation ne suffit pas : montrez ce que vous savez faire.'),
+      LO('Parce que nous sommes les meilleurs.', 0, 'Une affirmation sans preuve détruit l’ethos.')] }
+  ];
+  const r = rngFor(s.code, (ctx === 'angel' ? 100 : 200) + s.t, 'pitch');
+  const order = Q.map((x, i) => [r(), i]).sort((a, b) => a[0] - b[0]).map(x => x[1]).slice(0, n);
+  return order.map(i => { const q = Q[i]; const perm = q.o.map((x, j) => [r(), j]).sort((a, b) => a[0] - b[0]).map(x => q.o[x[1]]); return { q: q.q, o: perm }; });
+}
+function recordDemo(s, score) { s.demo = { score, note: Math.round(score * 20) }; s.log.push({ t: s.t, k: 'good', x: `Demo Day : pitch final noté ${s.demo.note}/20 par le jury.` }); }
+
+/* ---------- Le mentor de l’incubateur ---------- */
+function mentorTip(s) {
+  const sc = SCEN[s.scen], h = s.hist, R = h[h.length - 1], d = s.dec;
+  const est = estimates(s), annual = (sc.hasUnit ? d.unit : 0) + 12 * d.sub;
+  const rw = runwayQ(s);
+  if (s.cash < 0) return { m: 'Module V', t: 'Trésorerie négative', x: 'Vous êtes à découvert. Un deuxième trimestre comme celui-ci, et c’est la cessation de paiements. Réduisez les dépenses non vitales et mobilisez un financement maintenant : un dossier met un trimestre à aboutir.' };
+  if (rw != null && rw < 2) return { m: 'Module V', t: 'Autonomie courte', x: `Au rythme actuel, votre trésorerie couvre environ ${rw.toFixed(1).replace('.', ',')} trimestre(s). Les financeurs veulent voir venir : déposez un dossier dès ce trimestre.` };
+  if (!s.mvp && s.intvBeforeMvp < 15) return { m: 'Module II', t: 'Sortez du bâtiment', x: 'Avant de finir le prototype, multipliez les entretiens clients : ils resserrent vos estimations de prix et de demande. Visez au moins 20 entretiens avant le lancement.' };
+  if (R && R.churn > 0.1) return { m: 'Module III', t: 'Vos clients partent', x: `Vous perdez ${(R.churn * 100).toFixed(0)} % de vos clients par trimestre. Une relation client plus suivie (techniciens, qualité) coûte souvent moins cher que de recruter de nouveaux clients.` };
+  if (annual > est.refHi) return { m: 'Module IV', t: 'Prix au-dessus de la fourchette', x: 'Votre prix dépasse ce que les clients interrogés jugent acceptable. Rapprochez-vous de la valeur perçue, ou renforcez la proposition de valeur avant de garder ce prix.' };
+  if (R && R.coca && R.ltv && R.ltv / R.coca < 3 && R.newC >= 3) return { m: 'Module IV', t: 'Clients trop chers à conquérir', x: `Chaque client rapporte ${(R.ltv / R.coca).toFixed(1).replace('.', ',')} fois ce qu’il coûte à acquérir. En dessous de 3, revoyez le ciblage du marketing ou le prix.` };
+  if (R && R.leads > R.salesCap * 1.3 && s.mvp) return { m: 'Module IV', t: 'Des prospects sans réponse', x: 'La demande dépasse votre capacité commerciale. Un commercial supplémentaire peut se rembourser vite : vérifiez-le dans la prévision.' };
+  if (!s.incub && sc.innov && s.t <= 3) return { m: 'Module V', t: 'Pensez à l’incubateur', x: 'L’incubateur réduit votre loyer et ouvre l’accès aux subventions et prêts d’honneur. Pour un projet innovant, c’est souvent le premier levier de financement.' };
+  if (s.statut === 'AE' && h.slice(-4).reduce((a, q) => a + q.CA, 0) > 0.6 * sc.aeCeil) return { m: 'Module IV', t: 'Statut juridique', x: 'Votre chiffre d’affaires approche le plafond de l’auto-entrepreneur. Préparez le passage en société, qui ouvre aussi la porte aux investisseurs.' };
+  if (s.unpaidQ >= 3) return { m: 'Module IV', t: 'L’équipe s’épuise', x: 'Les fondateurs ne se rémunèrent pas depuis longtemps. Prévoyez une rémunération, même modeste, dans votre plan : un associé qui part coûte plus cher.' };
+  const rot = [
+    { m: 'Module V', t: 'Résultat n’est pas trésorerie', x: 'Une vente facturée n’est pas encore encaissée. Surveillez la prévision de trésorerie autant que le résultat.' },
+    { m: 'Module III', t: 'Votre canevas vit', x: 'Chaque trimestre teste une hypothèse de votre modèle économique : prix, canal, segment. Qu’avez-vous appris ce trimestre ?' },
+    { m: 'Module IV', t: 'Pensez au business plan', x: 'Les financeurs regardent la cohérence : ventes, capacité commerciale, recrutements et trésorerie doivent concorder.' },
+    { m: 'Module VI', t: 'Préparez votre pitch', x: 'À la fin de la partie, vous présenterez l’entreprise au jury du Demo Day. Notez dès maintenant vos chiffres clés et vos preuves.' },
+    { m: 'Module II', t: 'Le statu quo est un concurrent', x: 'Vos clients résolvaient leur problème avant vous. Pourquoi changeraient-ils ? Votre réponse doit tenir en une phrase.' }
+  ];
+  return rot[(s.t - 1) % rot.length];
+}
+
+/* ---------- Succès (badges) ---------- */
+const BADGES = [
+  { id: 'canevas', name: 'Canevas cohérent', m: 'Module III', d: 'Atelier de lancement noté au moins 80/100.', ok: s => (s.bmc ?? 0) >= 0.8 },
+  { id: 'mere', name: 'Test de la mère', m: 'Module II', d: 'Au moins 20 entretiens clients avant la fin du prototype (ou au total, sans prototype).', ok: s => (SCEN[s.scen].protoCost ? s.intvBeforeMvp : s.interviews) >= 20 },
+  { id: 'premier', name: 'Premier client', m: 'Module IV', d: 'Signer votre premier client.', ok: s => s.hist.some(q => q.clients > 0) },
+  { id: 'levier', name: 'Effet de levier', m: 'Module V', d: 'Obtenir un crédit Intelaka ou un prêt d’honneur.', ok: s => !!(s.used.intelaka || s.used.honneur) },
+  { id: 'seuil', name: 'Seuil franchi', m: 'Module V', d: 'Réaliser un premier trimestre bénéficiaire.', ok: s => s.hist.some(q => q.result > 0) },
+  { id: 'ltv', name: 'Machine à clients', m: 'Module IV', d: 'Valeur vie client au moins trois fois supérieure au coût d’acquisition, avec au moins 10 nouveaux clients dans le trimestre.', ok: s => s.hist.some(q => q.coca && q.ltv && q.ltv / q.coca >= 3 && q.newC >= 10) },
+  { id: 'pitch', name: 'Pitch convaincant', m: 'Module VI', d: 'Obtenir au moins 15/20 au pitch d’un investisseur ou du Demo Day.', ok: s => (s.demo && s.demo.note >= 15) || (s.angel && s.angel.pitch >= 0.75) },
+  { id: 'tresor', name: 'Trésorerie maîtrisée', m: 'Module V', d: 'Terminer les 12 trimestres sans jamais passer en trésorerie négative.', ok: s => s.hist.length >= 12 && !s.failed && s.hist.every(q => q.cash >= 0) },
+  { id: 'survie', name: 'Trois ans d’existence', m: 'Module I', d: 'Atteindre le trimestre T12 sans cessation de paiements.', ok: s => s.hist.length >= 12 && !s.failed },
+  { id: 'impact', name: 'Employeur local', m: 'Module IV', d: 'Créer au moins 5 emplois en plus des fondateurs.', ok: s => s.staff.sales + s.staff.tech >= 5 }
+];
+function checkBadges(s) {
+  s.badges = s.badges || [];
+  const fresh = BADGES.filter(b => !s.badges.includes(b.id) && b.ok(s));
+  fresh.forEach(b => { s.badges.push(b.id); s.log.push({ t: s.t, k: 'good', x: `Succès débloqué : ${b.name} (${b.m}).` }); });
+  return fresh;
+}
+
+/* ---------- Compétences du cours (fin de partie) ---------- */
+function competences(s) {
+  const sc = SCEN[s.scen], h = s.hist, f = finalScore(s);
+  const ch = (s.launch && s.launch.choices) || {}, L = LAUNCH[s.scen];
+  const idea = ['problem', 'segment'].map(k => ch[k] != null ? L[k][ch[k]].s : 0.5);
+  const intv = Math.min(1, (sc.protoCost ? s.intvBeforeMvp : s.interviews) / 20);
+  const last = h.slice(-4).filter(q => q.coca && q.ltv);
+  const ratio = last.length ? last.reduce((a, q) => a + q.ltv / q.coca, 0) / last.length : 0;
+  const churnAvg = h.length ? h.reduce((a, q) => a + q.churn, 0) / h.length : 0.1;
+  return [
+    ['Module II', 'De l’idée au projet', 0.6 * intv + 0.2 * idea[0] + 0.2 * idea[1]],
+    ['Module III', 'Business Model', s.bmc ?? 0.5],
+    ['Module IV', 'Stratégie commerciale', 0.5 * Math.min(1, ratio / 3) + 0.5 * (churnAvg < 0.06 ? 1 : churnAvg < 0.1 ? 0.6 : 0.2)],
+    ['Module V', 'Gestion et financement', (f.survived ? 0.4 : 0) + (f.minCash >= 0 ? 0.25 : 0) + ((s.used.intelaka || s.used.honneur || s.techStart) ? 0.15 : 0) + (f.firstProfit ? 0.2 : 0)],
+    ['Module VI', 'Pitch', s.demo ? s.demo.score : 0]
+  ].map(([m, n, v]) => [m, n, Math.max(0, Math.min(1, v))]);
+}
+
+const _debrief = debrief;
+function debrief2(s) {
+  const out = _debrief(s);
+  const b = s.bmc ?? 0.5;
+  out.splice(1, 0, { k: b >= 0.75 ? 'good' : b >= 0.5 ? 'info' : 'bad', x: `Atelier de lancement : canevas noté ${Math.round(b * 100)}/100. ${b >= 0.75 ? 'Un modèle cohérent a soutenu vos ventes et vos dossiers de financement (module III).' : 'Un canevas plus cohérent (segment précis, proposition de valeur centrée client, canaux adaptés au prix) aurait facilité ventes et financements (module III).'}` });
+  if (s.demo) out.push({ k: s.demo.note >= 14 ? 'good' : 'info', x: `Demo Day : pitch noté ${s.demo.note}/20. ${s.demo.note >= 14 ? 'Des réponses chiffrées et honnêtes : l’ethos et le logos étaient au rendez-vous (module VI).' : 'Revoyez les règles d’or : répondre d’abord, avec un chiffre, et reconnaître ce qu’on ne sait pas (module VI).'}` });
+  return out;
+}
+
+Object.assign(ENGINE, { LAUNCH, LAUNCH_Q, LAUNCH_STEPS, BMC_FIXED, applyLaunch, launchScore, launchEffects, pitchQuestions, recordDemo, mentorTip, BADGES, checkBadges, competences, runwayQ, debrief: debrief2, angelPreMoney, actAngel });
+
+
 (() => {
+/* Start-up Sud – effets sonores et visuels (jeu sérieux) */
+const FX = (() => {
+  let ctx = null, on = true;
+  try { on = localStorage.getItem('startupsud.sound') !== 'off'; } catch (e) {}
+  const reduce = () => window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function ac() {
+    if (!ctx) { const C = window.AudioContext || window.webkitAudioContext; if (!C) return null; try { ctx = new C(); } catch (e) { return null; } }
+    if (ctx.state === 'suspended') ctx.resume().catch(() => {});
+    return ctx;
+  }
+  function tone(c, f, d, o = {}) {
+    const t0 = c.currentTime + (o.at || 0), g = c.createGain(), osc = c.createOscillator();
+    osc.type = o.type || 'sine'; osc.frequency.setValueAtTime(f, t0);
+    if (o.to) osc.frequency.exponentialRampToValueAtTime(o.to, t0 + d);
+    const v = (o.vol ?? 0.07);
+    g.gain.setValueAtTime(0.0001, t0); g.gain.exponentialRampToValueAtTime(v, t0 + 0.012); g.gain.exponentialRampToValueAtTime(0.0001, t0 + d);
+    osc.connect(g).connect(c.destination); osc.start(t0); osc.stop(t0 + d + 0.02);
+  }
+  function noise(c, d, o = {}) {
+    const t0 = c.currentTime + (o.at || 0), n = Math.floor(c.sampleRate * d), buf = c.createBuffer(1, n, c.sampleRate), ch = buf.getChannelData(0);
+    for (let i = 0; i < n; i++) ch[i] = (Math.random() * 2 - 1) * (1 - i / n);
+    const src = c.createBufferSource(), f = c.createBiquadFilter(), g = c.createGain();
+    src.buffer = buf; f.type = 'bandpass'; f.frequency.setValueAtTime(o.f0 || 400, t0); f.frequency.exponentialRampToValueAtTime(o.f1 || 2400, t0 + d); f.Q.value = 0.8;
+    g.gain.setValueAtTime(o.vol ?? 0.05, t0);
+    src.connect(f).connect(g).connect(c.destination); src.start(t0);
+  }
+  const SFX = {
+    click: c => tone(c, 520, 0.05, { type: 'triangle', vol: 0.035 }),
+    select: c => { tone(c, 660, 0.07, { type: 'triangle', vol: 0.05 }); tone(c, 880, 0.08, { type: 'triangle', vol: 0.04, at: 0.05 }); },
+    good: c => [523, 659, 784].forEach((f, i) => tone(c, f, 0.16, { type: 'triangle', vol: 0.06, at: i * 0.07 })),
+    mid: c => { tone(c, 494, 0.12, { type: 'triangle', vol: 0.05 }); tone(c, 523, 0.14, { type: 'triangle', vol: 0.045, at: 0.08 }); },
+    bad: c => { tone(c, 330, 0.18, { type: 'sawtooth', vol: 0.03, to: 220 }); },
+    coin: c => { tone(c, 988, 0.08, { type: 'square', vol: 0.03 }); tone(c, 1319, 0.22, { type: 'square', vol: 0.03, at: 0.07 }); },
+    alert: c => { tone(c, 440, 0.14, { type: 'sine', vol: 0.06 }); tone(c, 349, 0.22, { type: 'sine', vol: 0.06, at: 0.13 }); },
+    fail: c => [392, 330, 262, 196].forEach((f, i) => tone(c, f, 0.3, { type: 'triangle', vol: 0.06, at: i * 0.16 })),
+    whoosh: c => noise(c, 0.35, { f0: 300, f1: 3000, vol: 0.06 }),
+    badge: c => [784, 988, 1175, 1568].forEach((f, i) => tone(c, f, 0.22, { type: 'triangle', vol: 0.055, at: i * 0.08 })),
+    fanfare: c => { [523, 659, 784, 1047].forEach((f, i) => tone(c, f, 0.3, { type: 'triangle', vol: 0.06, at: i * 0.11 })); tone(c, 784, 0.6, { type: 'sine', vol: 0.05, at: 0.45 }); tone(c, 1047, 0.6, { type: 'sine', vol: 0.05, at: 0.45 }); }
+  };
+  function play(n) { if (!on || !SFX[n]) return; const c = ac(); if (!c) return; try { SFX[n](c); } catch (e) {} }
+  function isOn() { return on; }
+  function toggle() { on = !on; try { localStorage.setItem('startupsud.sound', on ? 'on' : 'off'); } catch (e) {} if (on) play('select'); syncBtn(); }
+  const SPK = '<svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 7.5h3l4-3.5v12l-4-3.5H3z" fill="currentColor"/>';
+  function syncBtn() {
+    const b = document.getElementById('snd'); if (!b) return;
+    b.setAttribute('aria-pressed', on); b.setAttribute('aria-label', on ? 'Sons activés : cliquer pour couper' : 'Sons coupés : cliquer pour activer');
+    b.innerHTML = SPK + (on ? '<path d="M13 7a4 4 0 010 6M15.2 4.8a7 7 0 010 10.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>' : '<path d="M13.5 7.5l4 5M17.5 7.5l-4 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>');
+  }
+  document.addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b || b.disabled || b.dataset.sfx === 'none' || b.id === 'snd') return;
+    play(b.dataset.sfx || 'click');
+  }, true);
+
+  /* confettis aux couleurs de la charte */
+  function confetti(n = 140) {
+    if (reduce()) return;
+    const cv = document.createElement('canvas'); cv.className = 'confetti'; document.body.appendChild(cv);
+    const dpr = Math.min(2, window.devicePixelRatio || 1), W = innerWidth, H = innerHeight;
+    cv.width = W * dpr; cv.height = H * dpr; const g = cv.getContext('2d'); g.scale(dpr, dpr);
+    const cols = ['#002147', '#3D5A80', '#8FA7C7', '#C9A227', '#E3BE58', '#FFFFFF'];
+    const P = Array.from({ length: n }, () => ({ x: W / 2 + (Math.random() - 0.5) * W * 0.3, y: H * 0.32, vx: (Math.random() - 0.5) * 11, vy: -Math.random() * 11 - 4, r: Math.random() * Math.PI, vr: (Math.random() - 0.5) * 0.3, w: 6 + Math.random() * 6, h: 3 + Math.random() * 4, c: cols[Math.floor(Math.random() * cols.length)] }));
+    let f = 0;
+    (function step() {
+      g.clearRect(0, 0, W, H);
+      P.forEach(p => { p.vy += 0.28; p.vx *= 0.99; p.x += p.vx; p.y += p.vy; p.r += p.vr; g.save(); g.translate(p.x, p.y); g.rotate(p.r); g.fillStyle = p.c; g.globalAlpha = Math.max(0, 1 - f / 150); g.fillRect(-p.w / 2, -p.h / 2, p.w, p.h); g.restore(); });
+      if (++f < 150) requestAnimationFrame(step); else cv.remove();
+    })();
+  }
+
+  /* notifications (succès débloqués) */
+  function toast(html, ms = 4200) {
+    let box = document.querySelector('.toasts'); if (!box) { box = document.createElement('div'); box.className = 'toasts'; box.setAttribute('aria-live', 'polite'); document.body.appendChild(box); }
+    const t = document.createElement('div'); t.className = 'toast'; t.innerHTML = html; box.appendChild(t);
+    setTimeout(() => { t.style.transition = 'opacity .4s'; t.style.opacity = '0'; setTimeout(() => t.remove(), 450); }, ms);
+  }
+
+  /* compteurs animés */
+  function countUp(el, from, to, f, ms = 700) {
+    if (reduce() || from === to || from == null) { el.textContent = f(to); return; }
+    const t0 = performance.now();
+    (function step(now) { const k = Math.min(1, (now - t0) / ms), e = 1 - Math.pow(1 - k, 3); el.textContent = f(from + (to - from) * e); if (k < 1) requestAnimationFrame(step); else el.textContent = f(to); })(t0);
+  }
+
+  /* écran de transition entre trimestres */
+  const SEASON = ['Hiver', 'Printemps', 'Été', 'Automne'];
+  function quarterIntro(t, lines, cb) {
+    const d = document.createElement('div'); d.className = 'qintro'; d.setAttribute('role', 'status');
+    d.innerHTML = `<div><div class="eyebrow" style="color:var(--band-ink-2)">Année ${Math.ceil(t / 4)} · ${SEASON[(t - 1) % 4]}</div><div class="big">T${t}</div><div class="sub">${t === 1 ? 'L’entreprise ouvre ses portes' : t === 12 ? 'Dernier trimestre avant le Demo Day' : `Trimestre ${t} sur 12`}</div>${lines ? `<div class="kv">${lines}</div>` : ''}<div class="tiny" style="color:var(--band-ink-2);margin-top:26px">Touchez pour continuer</div></div>`;
+    document.body.appendChild(d); play('whoosh');
+    let done = false; const close = () => { if (done) return; done = true; d.classList.add('out'); setTimeout(() => { d.remove(); cb && cb(); }, reduce() ? 0 : 340); };
+    d.onclick = close; setTimeout(close, reduce() ? 1100 : 1700);
+  }
+  return { play, isOn, toggle, syncBtn, confetti, toast, countUp, quarterIntro, reduce };
+})();
+
+/* ---------- illustrations ---------- */
+const ART = {
+  solar: `<svg class="art" viewBox="0 0 240 96" role="img" aria-label="Pompe solaire dans une exploitation"><rect width="240" height="96" class="a4"/><circle cx="200" cy="24" r="12" class="ag"/><path d="M0 74 Q60 64 120 72 T240 68 V96 H0z" class="a3"/><g transform="translate(36 30)"><path d="M0 34 L18 6 H70 L52 34z" class="a1"/><path d="M9 20 H61 M27 6 L13 34 M45 6 L31 34 M62 6 L48 34" class="ln" /><path d="M30 34 V46 M24 46 H36" class="as"/></g><g transform="translate(128 42)"><rect x="0" y="10" width="22" height="22" rx="3" class="a2"/><path d="M22 18 H48 V30" class="as"/><path d="M48 30 q-6 8 0 12 q6 -4 0 -12z" class="a1"/><rect x="5" y="2" width="12" height="8" rx="2" class="ag"/></g><path d="M150 40 q4 -6 8 0 M146 36 q8 -12 16 0" class="as gold"/></svg>`,
+  agri: `<svg class="art" viewBox="0 0 240 96" role="img" aria-label="Parcelles suivies par satellite"><rect width="240" height="96" class="a4"/><path d="M0 62 L240 52 V96 H0z" class="a3"/><path d="M0 76 L240 64 M0 88 L240 76 M60 96 L80 58 M130 96 L140 55 M200 96 L196 53" class="ln2"/><g transform="translate(150 10) rotate(-18)"><rect x="12" y="6" width="16" height="12" rx="2" class="a1"/><rect x="-6" y="8" width="16" height="8" class="a2"/><rect x="30" y="8" width="16" height="8" class="a2"/></g><path d="M162 30 L120 62 M162 30 L176 58" class="as dash"/><g transform="translate(40 18)"><path d="M10 0 q10 14 0 20 q-10 -6 0 -20z" class="a1"/><path d="M34 8 q7 10 0 14 q-7 -4 0 -14z" class="a2"/></g><rect x="88" y="16" width="44" height="26" rx="4" class="a1"/><path d="M94 36 L102 28 L110 32 L124 22" class="as gold"/></svg>`,
+  maint: `<svg class="art" viewBox="0 0 240 96" role="img" aria-label="Unité industrielle et maintenance"><rect width="240" height="96" class="a4"/><path d="M20 80 V44 L52 30 V44 L84 30 V44 L116 30 V80z" class="a1"/><rect x="96" y="14" width="10" height="24" class="a2"/><rect x="30" y="56" width="14" height="12" class="ag"/><rect x="58" y="56" width="14" height="12" class="a3"/><rect x="86" y="56" width="14" height="12" class="a3"/><rect x="0" y="80" width="240" height="16" class="a3"/><g transform="translate(170 46)"><circle r="20" class="a2"/><circle r="8" class="a4"/><path d="M0 -26 V-18 M0 18 V26 M-26 0 H-18 M18 0 H26 M-18 -18 L-13 -13 M13 13 L18 18 M-18 18 L-13 13 M13 -13 L18 -18" class="as thick"/></g><path d="M136 22 l6 -10 l6 10 h-4 v8 h-4 v-8z" class="ag"/></svg>`
+};
+const EV_ICON = (() => {
+  const w = p => `<svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
+  const sun = w('<circle cx="15" cy="15" r="5"/><path d="M15 3v3M15 24v3M3 15h3M24 15h3M6.5 6.5l2 2M21.5 21.5l2 2M6.5 23.5l2-2M21.5 8.5l2-2"/>');
+  const chip = w('<rect x="8" y="8" width="14" height="14" rx="2"/><path d="M12 4v4M18 4v4M12 22v4M18 22v4M4 12h4M4 18h4M22 12h4M22 18h4"/>');
+  const people = w('<circle cx="10" cy="10" r="3.5"/><circle cx="21" cy="11" r="3"/><path d="M3 25c1-5 4-7 7-7s6 2 7 7M17 24c.6-3.6 2.4-5 4-5s3.4 1.4 4 5"/>');
+  const price = w('<path d="M4 15l11-11h9v9L13 24z"/><circle cx="19" cy="9" r="1.6"/><path d="M10 14l5 5"/>');
+  const bug = w('<rect x="10" y="9" width="10" height="14" rx="5"/><path d="M15 9v14M10 14H5M20 14h5M10 19l-4 3M20 19l4 3M11 9l-3-4M19 9l3-4"/>');
+  const cash = w('<rect x="3" y="8" width="24" height="14" rx="2"/><circle cx="15" cy="15" r="3.5"/><path d="M7 12v6M23 12v6"/>');
+  const news = w('<rect x="4" y="5" width="18" height="20" rx="2"/><path d="M22 10h4v12a3 3 0 01-3 3H7M8 10h10M8 14h10M8 18h6"/>');
+  const doc = w('<path d="M8 3h10l6 6v18H8z"/><path d="M18 3v6h6M12 15h8M12 19h8"/>');
+  const shield = w('<path d="M15 3l10 4v7c0 6-4 10-10 13C9 24 5 20 5 14V7z"/><path d="M11 15l3 3 5-6"/>');
+  const gear = w('<circle cx="15" cy="15" r="4"/><path d="M15 3v4M15 23v4M3 15h4M23 15h4M6.5 6.5l2.8 2.8M20.7 20.7l2.8 2.8M6.5 23.5l2.8-2.8M20.7 9.3l2.8-2.8"/>');
+  const drop = w('<path d="M15 4c5 7 8 11 8 15a8 8 0 01-16 0c0-4 3-8 8-15z"/>');
+  const zone = w('<path d="M3 25V13l6-4v4l6-4v4l6-4v16z"/><path d="M3 25h24"/>');
+  return { secheresse: sun, composants: chip, salon: people, grandcompte: people, banque: cash, lowcost: price, bug: bug, retard: cash, presse: news, associe: people, appel: doc, installateur: gear, dev: people, cyber: shield, urgence: gear, zone: zone, goutte: drop, energie: price };
+})();
+const MEDAL = (m, off) => `<svg width="38" height="38" viewBox="0 0 38 38" aria-hidden="true"><path d="M12 2h5l3 9h-5zM26 2h-5l-3 9h5z" fill="${off ? '#B4C2D6' : '#3D5A80'}"/><circle cx="19" cy="24" r="12" fill="${off ? '#D5DDE8' : '#C9A227'}"/><circle cx="19" cy="24" r="8.5" fill="none" stroke="${off ? '#EEF2F7' : '#F6EBC8'}" stroke-width="1.5"/><text x="19" y="28" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="10" font-weight="600" fill="${off ? '#6B7686' : '#002147'}">${m}</text></svg>`;
+
+/* Start-up Sud – écrans du parcours de cours : atelier, pitch, Demo Day, mémo */
+const BN = { 1: 'Segments de clientèle', 2: 'Proposition de valeur', 3: 'Canaux', 4: 'Relation client', 5: 'Flux de revenus', 6: 'Ressources clés', 7: 'Activités clés', 8: 'Partenaires clés', 9: 'Structure de coûts' };
+const grade = v => v >= 0.9 ? 'good' : v >= 0.4 ? 'mid' : 'bad';
+const VERDICT = { good: 'Solide.', mid: 'Partiellement convaincant.', bad: 'Fragile.' };
+const short = (t, n = 96) => t.length > n ? t.slice(0, n - 1).replace(/\s+\S*$/, '') + '…' : t;
+const stars = v => { const k = Math.round(v * 5); return '★'.repeat(k) + '☆'.repeat(5 - k); };
+function permFor(key) {
+  let h = 7; for (const c of key) h = (h * 31 + c.charCodeAt(0)) >>> 0;
+  const p = [0, 1, 2], r = h % 3; const q = p.slice(r).concat(p.slice(0, r));
+  if ((h >>> 4) & 1) [q[1], q[2]] = [q[2], q[1]];
+  return q;
+}
+
+/* ---------- atelier de lancement ---------- */
+function renderLaunch() {
+  const sc = S[G.scen], L = E.LAUNCH[G.scen];
+  const D = G.launchDraft || (G.launchDraft = { step: 0, ch: {} });
+  const st = E.LAUNCH_STEPS[D.step];
+  const byBlock = {}; Object.entries(E.LAUNCH_Q).forEach(([k, q]) => { if (q.block) byBlock[q.block] = k; });
+  const fixed = E.BMC_FIXED[G.scen];
+  const canvas = `<div class="bmc" aria-label="Business Model Canvas">${[8, 7, 6, 2, 4, 3, 1, 9, 5].map(b => {
+    const k = byBlock[b], has = k && D.ch[k] != null;
+    return `<div class="b b${b} ${k ? (has ? 'fill' : 'dec') : ''}"><h5>${BN[b]}</h5>${k ? (has ? esc(short(L[k][D.ch[k]].t)) : '<span class="muted">À décider</span>') : esc(fixed[b])}</div>`;
+  }).join('')}</div>`;
+  const q = k => {
+    const Q = E.LAUNCH_Q[k], sel = D.ch[k], best = L[k].findIndex(x => x.s === Math.max(...L[k].map(y => y.s)));
+    return `<div class="lq"><h4>${Q.q}</h4><div class="ref">${Q.ref}</div>
+      <div class="opts">${permFor(G.code + k).map((i, pos) => `<button class="opt ${sel === i ? 'sel ' + grade(L[k][i].s) : ''}" data-lq="${k}" data-i="${i}" data-sfx="none" ${sel != null ? 'disabled' : ''}><span class="k">${'ABC'[pos]}</span><span>${esc(L[k][i].t)}</span></button>`).join('')}</div>
+      ${sel != null ? `<div class="fb">${note(grade(L[k][sel].s) === 'good' ? 'good' : grade(L[k][sel].s) === 'mid' ? 'info' : 'bad', `<b>${VERDICT[grade(L[k][sel].s)]}</b> ${esc(L[k][sel].why)}${sel !== best ? `<br><span class="small">Option la plus solide : « ${esc(L[k][best].t)} »</span>` : ''}`)}</div>` : ''}</div>`;
+  };
+  const ready = st.items.every(k => D.ch[k] != null);
+  const sco = E.launchScore(Object.fromEntries(Object.keys(E.LAUNCH_Q).map(k => [k, D.ch[k] == null ? null : { s: L[k][D.ch[k]].s }])));
+  const intro = [
+    'Bienvenue à l’incubateur. Avant d’ouvrir l’entreprise, formulons le problème que vous résolvez et choisissons votre premier client. Chaque réponse est évaluée : choisissez comme vous le feriez devant un vrai jury.',
+    'Construisons maintenant les blocs décisifs de votre canevas. Les autres blocs sont pré-remplis. Un modèle cohérent vend mieux, fidélise et rassure les financeurs.',
+    'Votre canevas est prêt : il sert de base au business plan déposé à l’incubateur. Voici ce qu’il change pour la suite de la partie.'
+  ][D.step];
+  app.innerHTML = `
+  <div class="topbar"><h2>Atelier de lancement <span class="muted" style="font-weight:500">· ${sc.name}</span></h2><span class="chip gold">Incubateur</span><span class="chip mono">${esc(G.code)}</span></div>
+  <div class="steps">${E.LAUNCH_STEPS.map((x, i) => `<div class="st ${i === D.step ? 'on' : i < D.step ? 'ok' : ''}"><span class="tiny">${x.module}</span><b>${i < D.step ? '✓ ' : ''}${x.title}</b>${x.sub}</div>`).join('')}</div>
+  <div class="mentor"><div class="av" aria-hidden="true">S</div><div><div class="who">Salma, conseillère de l’incubateur · <span class="chip gold">${st.module}</span></div><b class="t">${st.title}</b><p>${intro}</p></div></div>
+  ${D.step < 2 ? `<div class="card pad">${st.items.map(q).join('')}</div>` : `
+  <div class="card pad stack">
+    <div class="row" style="justify-content:space-between"><h3>Note du canevas</h3><b class="num" style="font-size:22px">${Math.round(sco * 100)}/100</b></div>
+    <div class="gauge"><i style="width:${Math.round(sco * 100)}%"></i></div>
+    <div class="eff">${E.launchEffects(sco).map(([k, v, u]) => `<span>${k}</span><b class="${(k.startsWith('Départs') ? v > 0 : v < 0) ? 'neg' : ''}">${v >= 0 ? '+' : '−'}${Math.abs(v).toFixed(0)}${u ? ' ' + u : ' %'}</b>`).join('')}</div>
+    <p class="tiny">Effets comparés à un canevas moyen (50/100). Ils durent toute la partie.</p>
+    ${note(sco >= 0.75 ? 'good' : sco >= 0.5 ? 'info' : 'warn', sco >= 0.75 ? 'Dossier solide : il aidera vos demandes de financement (module IV).' : 'Votre canevas a des points faibles. Vous pouvez quand même lancer l’entreprise : les entretiens clients et vos décisions compenseront en partie.')}
+  </div>`}
+  <div class="card pad" style="margin-top:14px"><div class="row" style="justify-content:space-between;margin-bottom:10px"><h3>Votre Business Model Canvas</h3><span class="tiny">Module III · les blocs en pointillés sont à décider</span></div>${canvas}</div>
+  <div class="row" style="justify-content:space-between;margin-top:16px">
+    ${D.step > 0 ? '<button class="btn ghost" id="lback">Étape précédente</button>' : '<button class="btn ghost" id="lquit">Changer de projet</button>'}
+    ${D.step < 2 ? `<button class="btn primary big" id="lnext" data-sfx="select" ${ready ? '' : 'disabled'}>${ready ? 'Étape suivante' : 'Répondez aux questions'}</button>` : '<button class="btn primary big" id="lgo" data-sfx="none">Ouvrir l’entreprise · trimestre T1</button>'}
+  </div>`;
+  app.querySelectorAll('[data-lq]').forEach(b => b.onclick = () => {
+    const k = b.dataset.lq, i = +b.dataset.i, y = window.scrollY;
+    D.ch[k] = i; save(); FX.play(grade(L[k][i].s)); renderLaunch(); window.scrollTo({ top: y });
+  });
+  const nx = $('#lnext'); if (nx) nx.onclick = () => { D.step++; save(); renderLaunch(); window.scrollTo({ top: 0 }); };
+  const bk = $('#lback'); if (bk) bk.onclick = () => { D.step--; save(); renderLaunch(); window.scrollTo({ top: 0 }); };
+  const lq = $('#lquit'); if (lq) lq.onclick = () => { G = null; save(); render(); };
+  const go = $('#lgo'); if (go) go.onclick = () => {
+    E.applyLaunch(G, D.ch); delete G.launchDraft; E.startQuarter(G);
+    const fresh = E.checkBadges(G); save(); window.scrollTo({ top: 0 }); render();
+    FX.quarterIntro(1, introLines(), () => { cueQuarter(); showBadges(fresh); });
+  };
+}
+
+/* ---------- pitch (investisseur ou Demo Day) ---------- */
+function openPitch({ ctx, n, title, canQuit, onDone }) {
+  const qs = E.pitchQuestions(G, n, ctx), scores = [];
+  let i = 0, picked = null, first = true;
+  const jury = ctx === 'angel' ? [['KB', '#3D5A80', 'Karim B., business angel']] : [['PJ', '#002147', 'Présidente du jury'], ['BQ', '#3D5A80', 'Chargé d’affaires bancaire'], ['IN', '#B8901F', 'Investisseuse']];
+  const prev = document.activeElement;
+  const bg = document.createElement('div'); bg.className = 'modal-bg'; bg.setAttribute('role', 'dialog'); bg.setAttribute('aria-modal', 'true'); bg.setAttribute('aria-label', title);
+  document.body.appendChild(bg); document.body.style.overflow = 'hidden';
+  const close = () => { bg.remove(); document.body.style.overflow = ''; if (prev && prev.focus) try { prev.focus(); } catch (e) {} };
+  function draw() {
+    const done = i >= qs.length, avg = scores.length ? scores.reduce((a, b) => a + b, 0) / scores.length : 0, q = qs[i];
+    bg.innerHTML = `<div class="modal${first ? ' first' : ''}"><div class="mh"><div class="eyebrow" style="color:var(--band-ink-2)">Module VI · ${ctx === 'angel' ? 'Pitch investisseur' : 'Demo Day'}</div><h3>${title}</h3>
+      <div class="dots" aria-label="Question ${Math.min(i + 1, qs.length)} sur ${qs.length}">${qs.map((_, j) => `<i class="${j < scores.length ? 'ok' : j === i ? 'on' : ''}"></i>`).join('')}</div></div>
+      <div class="mb">${done ? `
+        <div style="text-align:center"><div class="stars" aria-label="${Math.round(avg * 5)} étoiles sur 5">${stars(avg)}</div>
+        <div class="q" style="margin:6px 0 4px">${Math.round(avg * 20)}/20</div>
+        <p class="small muted" style="margin-bottom:14px">${avg >= 0.8 ? 'Réponses précises et honnêtes : le jury est convaincu.' : avg >= 0.55 ? 'Un pitch correct, avec des réponses trop vagues par moments.' : 'Le jury reste sceptique : trop d’affirmations sans chiffres ni preuves.'}${ctx === 'angel' ? ` La valorisation proposée en tient compte (${avg >= 0.5 ? '+' : '−'}${Math.abs(Math.round((0.75 + 0.5 * avg - 1) * 100))} %).` : ''}</p>
+        <button class="btn primary big" id="pdone" data-sfx="none">${ctx === 'angel' ? 'Voir l’offre' : 'Voir le bilan final'}</button></div>` : `
+        <div class="jury">${jury.map(([a, c, t]) => `<span class="p" style="background:${c}" title="${t}">${a}</span>`).join('')}<span class="small muted">${jury.length === 1 ? jury[0][2] : 'Le jury du Demo Day'} · question ${i + 1} sur ${qs.length}</span></div>
+        <div class="q">« ${q.q} »</div>
+        <div class="opts">${q.o.map((x, j) => `<button class="opt ${picked === j ? 'sel ' + grade(x.s) : ''}" data-po="${j}" data-sfx="none" ${picked != null ? 'disabled' : ''}><span class="k">${'ABC'[j]}</span><span>${esc(x.t)}</span></button>`).join('')}</div>
+        ${picked != null ? `<div class="fb">${note(grade(q.o[picked].s) === 'good' ? 'good' : grade(q.o[picked].s) === 'mid' ? 'info' : 'bad', `<b>${VERDICT[grade(q.o[picked].s)]}</b> ${esc(q.o[picked].why)}`)}</div>
+          <div class="row" style="justify-content:flex-end;margin-top:12px"><button class="btn primary" id="pnext" data-sfx="select">${i + 1 < qs.length ? 'Question suivante' : 'Voir le verdict'}</button></div>` : ''}
+        ${canQuit && picked == null ? '<div class="row" style="margin-top:14px"><button class="btn ghost" id="pquit">Renoncer au pitch</button></div>' : ''}`}
+      </div></div>`;
+    first = false;
+    bg.querySelectorAll('[data-po]').forEach(b => b.onclick = () => { picked = +b.dataset.po; FX.play(grade(q.o[picked].s)); draw(); });
+    const nx = bg.querySelector('#pnext'); if (nx) nx.onclick = () => { scores.push(q.o[picked].s); picked = null; i++; if (i >= qs.length) { const a = scores.reduce((x, y) => x + y, 0) / scores.length; FX.play(a >= 0.8 ? 'fanfare' : a >= 0.55 ? 'good' : 'mid'); } draw(); };
+    const qu = bg.querySelector('#pquit'); if (qu) qu.onclick = close;
+    const dn = bg.querySelector('#pdone'); if (dn) dn.onclick = () => { close(); onDone(scores.reduce((x, y) => x + y, 0) / scores.length); };
+    const f = bg.querySelector('#pdone, #pnext, .opt:not(:disabled)'); if (f) f.focus();
+  }
+  bg.addEventListener('keydown', e => { if (e.key === 'Escape' && canQuit && i < qs.length) close(); });
+  draw();
+}
+
+/* ---------- Demo Day ---------- */
+function renderDemoIntro() {
+  const sc = S[G.scen], f = E.finalScore(G);
+  app.innerHTML = `
+  <div class="topbar"><h2>${sc.name} <span class="muted" style="font-weight:500">· ${esc(G.equipe || 'équipe sans nom')}</span></h2><span class="chip mono">${esc(G.code)}</span></div>
+  ${timeline()}
+  <div class="card pad demo-hero" style="margin-top:14px">
+    <div>
+      <div class="eyebrow">Demo Day de l’incubateur · module VI</div>
+      <h2>${f.survived ? 'Trois ans plus tard, présentez votre entreprise au jury.' : 'Présentez votre projet et ce que vous en avez appris.'}</h2>
+      <p>${f.survived ? `Votre entreprise a passé les 12 trimestres avec ${fmtN(f.clients)} clients actifs.` : `Votre entreprise a cessé ses paiements au trimestre T${f.quarters}. Le jury veut quand même vous entendre : savoir expliquer un échec fait partie du métier d’entrepreneur.`} Le jury vous pose cinq questions. Les règles d’or : répondre d’abord, avec un chiffre, et reconnaître ce que vous ne savez pas.</p>
+      <div class="row" style="margin-top:16px"><button class="btn primary big" id="stage" data-sfx="none">Monter sur scène</button><button class="btn ghost" id="skip">Passer le Demo Day</button></div>
+      <p class="tiny" style="margin-top:8px">Le pitch final compte dans le bilan des compétences (module VI) et figure sur la fiche de résultat.</p>
+    </div>
+    <div class="stage"><div class="jury"><span class="p" style="background:#3D5A80">PJ</span><span class="p" style="background:#8FA7C7;color:#002147">BQ</span><span class="p" style="background:#C9A227;color:#002147">IN</span></div>
+      <div class="small" style="color:var(--band-ink-2)">Présidente du jury · chargé d’affaires bancaire · investisseuse</div>
+      <div class="kv" style="display:flex;gap:18px;font-family:'IBM Plex Mono';font-size:13px;flex-wrap:wrap;justify-content:center"><span>CA cumulé<br><b>${fmtK(f.caTot)} DH</b></span><span>Clients<br><b>${fmtN(f.clients)}</b></span><span>Emplois<br><b>${f.jobs}</b></span></div></div>
+  </div>`;
+  $('#stage').onclick = () => openPitch({ ctx: 'demo', n: 5, title: 'Demo Day · questions du jury', canQuit: false, onDone: sc2 => {
+    E.recordDemo(G, sc2); const fresh = E.checkBadges(G); save(); window.scrollTo({ top: 0 }); render();
+    if (f.survived) FX.confetti(); setTimeout(() => showBadges(fresh), 500);
+  } });
+  $('#skip').onclick = () => { G.demoSkipped = true; save(); render(); };
+}
+
+/* ---------- mémo du cours ---------- */
+function renderMemo() {
+  const g = G && G.phase !== 'launch' && G.hist.length ? G : null, R = g ? g.hist[g.hist.length - 1] : null;
+  const live = (x) => g ? `<div class="ingame"><b>Dans votre partie :</b> ${x}</div>` : '';
+  const ltv = R && R.coca && R.ltv ? (R.ltv / R.coca).toFixed(1).replace('.', ',') : null;
+  const rw = g ? E.runwayQ(g) : null;
+  const M = [
+    ['Module II', 'De l’idée au projet', [
+      ['Idée ou opportunité', 'Une opportunité est une idée qui répond à un problème réel, vécu par des clients prêts à payer, au bon moment.'],
+      ['Formuler le problème', 'Du point de vue du client, avec une conséquence concrète et vérifiable. « Une solution IA » n’est pas un problème.'],
+      ['Segment prioritaire', 'Un premier groupe de clients précis, au même besoin et à la même façon d’acheter. « Tout le monde » n’est pas un segment.'],
+      ['Le test de la mère', 'Interroger sur les faits passés (« la dernière fois que… ») plutôt que sur des opinions (« achèteriez-vous… ? »).']],
+      g ? `${g.interviews} entretiens menés${S[g.scen].protoCost ? `, dont ${g.intvBeforeMvp} avant la fin du prototype` : ''}.` : ''],
+    ['Module III', 'Élaboration du Business Model', [
+      ['Business Model Canvas', 'Neuf blocs : segments, proposition de valeur, canaux, relation client, revenus, ressources, activités, partenaires, coûts.'],
+      ['Value Proposition Canvas', 'Relier les tâches, peines et gains du client aux produits, réducteurs de peine et créateurs de gains.'],
+      ['Cohérence', 'Le canal et le prix doivent correspondre au segment ; les revenus récurrents doivent couvrir les coûts récurrents.']],
+      g ? `canevas noté ${Math.round((g.bmc ?? 0.5) * 100)}/100 à l’atelier de lancement.` : ''],
+    ['Module IV', 'Introduction au Business Plan', [
+      ['Structure', 'Résumé, équipe, marché, offre, stratégie commerciale, organisation, plan financier, besoins de financement.'],
+      ['Marché', 'TAM (marché total), SAM (marché accessible), SOM (part visée à 3 ans).'],
+      ['CAC et LTV', 'CAC = dépenses commerciales et marketing ÷ nouveaux clients. LTV = marge par client et par période ÷ taux de départ. Viser LTV/CAC ≥ 3.'],
+      ['Statut juridique', 'Auto-entrepreneur : simple, plafonné, sans associé investisseur. SARL : frais et IS, mais ouverture du capital.']],
+      ltv ? `LTV/CAC du dernier trimestre : ${ltv}.` : g ? 'pas encore assez de ventes pour calculer LTV/CAC.' : ''],
+    ['Module V', 'Gestion et financement du projet', [
+      ['Seuil de rentabilité', 'Charges fixes ÷ taux de marge sur coûts variables. Au-dessus, chaque dirham de CA contribue au bénéfice.'],
+      ['Résultat ≠ trésorerie', 'Les ventes à crédit, le BFR et les remboursements d’emprunt séparent le bénéfice de l’argent en caisse.'],
+      ['Autonomie (runway)', 'Trésorerie ÷ consommation moyenne par période : le temps qu’il reste avant de manquer d’argent.'],
+      ['Financements', 'Apport, crédit Intelaka et Start-TPE, prêt d’honneur, subvention Tech Start, business angel. Dilution = montant levé ÷ valorisation après levée. Conditions à vérifier.']],
+      g ? `trésorerie de ${fmt(g.cash)}${rw == null ? '' : rw === Infinity ? ', en hausse' : `, autonomie d’environ ${rw >= 8 ? 'plus de 8' : rw.toFixed(1).replace('.', ',')} trimestres`}.` : ''],
+    ['Module VI', 'Communication et pitch', [
+      ['Structure d’un pitch', 'Problème, solution, marché, modèle économique, traction, concurrence, équipe, demande (montant et usage des fonds).'],
+      ['Ethos, pathos, logos', 'Crédibilité de l’équipe, émotion d’une histoire client, logique des chiffres. Les trois se combinent.'],
+      ['Questions du jury', 'Répondre d’abord, puis justifier ; donner un chiffre ; reconnaître ce qu’on ne sait pas ; ne jamais dire « aucun concurrent ».'],
+      ['Écrit et oral', 'Le dossier écrit détaille et prouve ; l’oral sélectionne, raconte et convainc en quelques minutes.']],
+      g ? (g.demo ? `Demo Day noté ${g.demo.note}/20.` : g.angelPitch ? `pitch investisseur noté ${Math.round(g.angelPitch.score * 20)}/20.` : 'pitch à venir : investisseur (dès 15 clients, en SARL) et Demo Day en fin de partie.') : '']
+  ];
+  app.innerHTML = `
+  <div class="topbar"><h2>Mémo du cours · modules II à VI</h2><span class="chip gold">Entrepreneuriat · Bachelor SDSI et GEII</span></div>
+  <p class="muted" style="margin:-4px 0 16px;max-width:780px">Les notions du cours que le jeu met en pratique. ${g ? 'Les encadrés « Dans votre partie » reprennent vos chiffres actuels.' : 'Lancez une partie pour voir vos propres chiffres dans chaque module.'}</p>
+  <div class="memo">${M.map(([m, t, items, x]) => `<div class="card pad"><span class="chip gold">${m}</span><h3>${t}</h3><dl>${items.map(([a, b]) => `<dt>${a}</dt><dd>${b}</dd>`).join('')}</dl>${x ? live(x) : ''}</div>`).join('')}
+    <div class="card pad"><span class="chip gold">Succès</span><h3>Jalons du jeu</h3><div class="badges" style="margin-top:8px">${E.BADGES.map(b => { const ok = G && (G.badges || []).includes(b.id); return `<div class="badge ${ok ? '' : 'off'}" title="${esc(b.d)}">${MEDAL(b.m.replace('Module ', ''), !ok)}<div><b>${esc(b.name)}</b><span>${esc(b.d)}</span></div></div>`; }).join('')}</div></div>
+  </div>
+  <div style="margin-top:14px">${note('warn', '<b>Conditions simplifiées.</b> Les dispositifs de financement sont modélisés pour le jeu : vérifiez les conditions réelles auprès des organismes concernés.')}</div>`;
+}
+
 /* Start-up Sud – interface */
 const E = ENGINE, S = E.SCEN;
 const STANDALONE = !!window.__STANDALONE__;
@@ -903,8 +1555,10 @@ function render() {
   document.querySelectorAll('[data-nav]').forEach(b => b.setAttribute('aria-current', b.dataset.nav === view ? 'page' : 'false'));
   if (view === 'board') return renderBoard();
   if (view === 'rules') return renderRules();
+  if (view === 'memo') return renderMemo();
   if (!G) return renderSetup();
-  if (G.phase === 'end') return renderEnd();
+  if (G.phase === 'launch') return renderLaunch();
+  if (G.phase === 'end') return (G.demo || G.demoSkipped) ? renderEnd() : renderDemoIntro();
   return renderGame();
 }
 
@@ -917,12 +1571,12 @@ function renderSetup() {
     <div>
       <div class="eyebrow">Module Entrepreneuriat · Bachelor SDSI et GEII</div>
       <h1>Dirigez une start-up du Sud pendant trois ans.</h1>
-      <p>Chaque trimestre, fixez vos prix, votre marketing, votre R&D et vos recrutements, menez des entretiens clients et mobilisez les dispositifs marocains de financement. Votre objectif : une entreprise solvable et la plus grande valeur possible pour les fondateurs à la fin du trimestre T12.</p>
+      <p>Passez d’abord par l’atelier de lancement de l’incubateur : problème, client et Business Model Canvas. Puis, chaque trimestre, fixez vos prix, votre marketing, votre R&D et vos recrutements, menez des entretiens clients, mobilisez les dispositifs marocains de financement et pitchez devant les investisseurs. Tout se termine par le Demo Day devant le jury.</p>
     </div>
     <div class="facts">
       <div class="fact"><b>12</b><span>trimestres de décision</span></div>
-      <div class="fact"><b>3</b><span>projets au choix</span></div>
-      <div class="fact"><b>7</b><span>sources de financement</span></div>
+      <div class="fact"><b>5</b><span>modules du cours en jeu</span></div>
+      <div class="fact"><b>${E.BADGES.length}</b><span>succès à débloquer</span></div>
     </div>
   </section>
   ${saved && saved.phase !== 'end' ? `<div class="card pad row" style="margin-bottom:18px;justify-content:space-between">
@@ -933,6 +1587,7 @@ function renderSetup() {
     ${Object.values(S).map(x => `
     <button class="scen" data-scen="${x.id}" aria-pressed="${cfg.scen === x.id}">
       <span class="tick">${cfg.scen === x.id ? ICON.check : ''}</span>
+      ${ART[x.id] || ''}
       <span class="chip info">${x.filiere}</span>
       <h3>${x.name}</h3>
       <span class="small muted">${x.tag}</span>
@@ -965,7 +1620,7 @@ function renderSetup() {
     </div>
     <div class="row" style="margin-top:18px;justify-content:space-between">
       <span class="small muted">Projet choisi : <b>${sc.name}</b></span>
-      <button class="btn primary big" id="start">Créer l’entreprise et commencer</button>
+      <button class="btn primary big" id="start" data-sfx="select">Créer l’entreprise · atelier de lancement</button>
     </div>
   </div>`;
   app.querySelectorAll('[data-scen]').forEach(b => b.onclick = () => { cfg.scen = b.dataset.scen; saveCfg(); renderSetup(); });
@@ -977,29 +1632,54 @@ function renderSetup() {
   $('#start').onclick = () => {
     const code = (cfg.code || '').trim() || 'SUD-2026';
     G = E.newGame(Object.assign({}, cfg, { code, equipe: cfg.equipe.trim() }));
-    E.startQuarter(G); save(); render(); window.scrollTo({ top: 0 });
+    save(); render(); window.scrollTo({ top: 0 });
   };
   const r = $('#resume'); if (r) r.onclick = () => { G = saved; render(); };
 }
 
 /* ---------- jeu ---------- */
 function lastR() { return G.hist[G.hist.length - 1]; }
+let kpiPrev = null, kpiNow = null;
+const KF = [fmt, fmtN, fmt, fmt, v => pct(v), v => Math.round(v) + ' / 100'];
 function kpis() {
   const R = lastR(), P = G.hist[G.hist.length - 2];
   const delta = (a, b, f) => (b == null ? '' : (a - b >= 0 ? '+' : '−') + f(Math.abs(a - b)));
+  const rw = E.runwayQ(G);
+  const rwTxt = G.cash <= 0 ? '' : rw == null ? '' : rw === Infinity ? ' · autonomie : trésorerie en hausse' : ` · <span class="${rw < 2 ? 'neg' : ''}">autonomie : ${rw >= 8 ? 'plus de 8' : rw.toFixed(1).replace('.', ',')} trim.</span>`;
   const items = [
-    ['Trésorerie', fmt(G.cash), G.cash < 0, `Dette : ${fmtK(E.debtLeft(G))} DH`],
-    ['Clients actifs', fmtN(G.clients), false, R ? `+${R.newC + R.dealC} / −${Math.round(R.lost)} au dernier trimestre` : 'aucun pour l’instant'],
-    ['CA du trimestre', R ? fmt(R.CA) : '—', false, R && P ? delta(R.CA, P.CA, v => fmtK(v) + ' DH') + ' vs précédent' : 'dernier trimestre clos'],
-    ['Résultat net', R ? fmt(R.result) : '—', R && R.result < 0, R ? `Cumul : ${fmtK(G.hist.reduce((a, q) => a + q.result, 0))} DH` : 'dernier trimestre clos'],
-    ['Notoriété', pct(G.A), false, `du marché vous connaît`],
-    ['Qualité perçue', Math.round(G.quality) + ' / 100', false, G.mvp ? 'produit en vente' : `${S[G.scen].mvpLabel} en cours`]
+    ['Trésorerie', G.cash, G.cash < 0, `Dette : ${fmtK(E.debtLeft(G))} DH${rwTxt}`],
+    ['Clients actifs', G.clients, false, R ? `+${R.newC + R.dealC} / −${Math.round(R.lost)} au dernier trimestre` : 'aucun pour l’instant'],
+    ['CA du trimestre', R ? R.CA : null, false, R && P ? delta(R.CA, P.CA, v => fmtK(v) + ' DH') + ' vs précédent' : 'dernier trimestre clos'],
+    ['Résultat net', R ? R.result : null, R && R.result < 0, R ? `Cumul : ${fmtK(G.hist.reduce((a, q) => a + q.result, 0))} DH` : 'dernier trimestre clos'],
+    ['Notoriété', G.A, false, `du marché vous connaît`],
+    ['Qualité perçue', G.quality, false, G.mvp ? 'produit en vente' : `${S[G.scen].mvpLabel} en cours`]
   ];
-  return `<div class="kpis">${items.map(([k, v, neg, d]) => `<div class="card kpi"><div class="k">${k}</div><div class="v ${neg ? 'neg' : ''}">${v}</div><div class="d">${d}</div></div>`).join('')}</div>`;
+  kpiNow = items.map(x => x[1]);
+  return `<div class="kpis">${items.map(([k, v, neg, d], i) => `<div class="card kpi"><div class="k">${k}</div><div class="v ${neg ? 'neg' : ''}" data-kv="${i}">${v == null ? '—' : KF[i](v)}</div><div class="d">${d}</div></div>`).join('')}</div>`;
 }
+function animateKpis() {
+  app.querySelectorAll('[data-kv]').forEach(el => { const i = +el.dataset.kv, to = kpiNow[i], from = kpiPrev ? kpiPrev[i] : null; if (to != null && from != null && from !== to) FX.countUp(el, from, to, KF[i]); });
+  kpiPrev = kpiNow;
+}
+function mentorHTML() {
+  const m = E.mentorTip(G);
+  return `<div class="mentor"><div class="av" aria-hidden="true">S</div><div><div class="who">Salma, conseillère de l’incubateur · <span class="chip gold">${m.m}</span></div><b class="t">${m.t}</b><p>${m.x}</p></div></div>`;
+}
+function showBadges(fresh) {
+  if (!fresh || !fresh.length) return;
+  FX.play('badge'); if (fresh.length >= 1) FX.confetti(60);
+  fresh.forEach((b, i) => setTimeout(() => FX.toast(`<span class="md">${MEDAL(b.m.replace('Module ', ''))}</span><div><b>Succès : ${esc(b.name)}</b><span>${esc(b.m)} · ${esc(b.d)}</span></div>`), i * 600));
+}
+function cueQuarter() {
+  if (!G) return;
+  if (G.notes.some(n => n.k === 'good')) FX.play('good');
+  else if (G.phase === 'event') FX.play('alert');
+}
+function introLines() { return `<span>Trésorerie <b>${fmt(G.cash)}</b></span><span>Clients <b>${fmtN(G.clients)}</b></span>${G.phase === 'event' ? '<span>Un événement vous attend</span>' : ''}`; }
 function timeline() {
   const n = G.hist.length;
-  return `<div class="timeline" aria-label="Trimestre ${G.t} sur 12">${Array.from({ length: 12 }, (_, i) => `<span class="${i < n ? (G.failed && i === n - 1 ? 'fail' : 'done') : (i === G.t - 1 ? 'now' : '')}" title="T${i + 1}"></span>`).join('')}</div>
+  const medals = new Set(G.log.filter(l => /^Succès débloqué/.test(l.x)).map(l => l.t));
+  return `<div class="route" aria-label="Trimestre ${G.t} sur 12">${Array.from({ length: 12 }, (_, i) => `<span class="rn ${i < n ? (G.failed && i === n - 1 ? 'fail' : 'done') : (i === G.t - 1 && G.phase !== 'launch' ? 'now' : '')}" title="T${i + 1}${medals.has(i + 1) ? ' · succès débloqué' : ''}">${i + 1}${medals.has(i + 1) ? '<i class="md"></i>' : ''}</span>`).join('')}</div>
   <div class="years"><span>Année 1 · T1–T4</span><span style="text-align:center">Année 2 · T5–T8</span><span style="text-align:right">Année 3 · T9–T12</span></div>`;
 }
 
@@ -1018,16 +1698,16 @@ function renderGame() {
   ${timeline()}
   ${kpis()}
   <div class="game">
-    <div id="left">${G.phase === 'report' ? reportHTML() : (G.phase === 'event' ? eventHTML() : '') + decisionsHTML()}</div>
+    <div id="left">${G.phase === 'report' ? reportHTML() : mentorHTML() + (G.phase === 'event' ? eventHTML() : '') + decisionsHTML()}</div>
     <div class="side">${G.phase === 'decide' ? `<div class="card fc-card"><div class="forecast" id="forecast"></div>
-      <div class="go"><button class="btn primary big" id="validate">Valider le trimestre T${G.t}</button><span class="tiny">Prévision pour un marché moyen ; le résultat réel varie.</span></div></div>` : ''}
+      <div class="go"><button class="btn primary big" id="validate" data-sfx="none">Valider le trimestre T${G.t}</button><span class="tiny">Prévision pour un marché moyen ; le résultat réel varie.</span></div></div>` : ''}
     <div class="card" id="dash">${dashHTML()}</div></div>
   </div>`;
   $('#quit').onclick = () => {
     if (confirmKey !== 'quit') { confirmKey = 'quit'; renderGame(); setTimeout(() => { if (confirmKey === 'quit') { confirmKey = null; if (G && view === 'play' && G.phase !== 'end') renderGame(); } }, 4000); return; }
     confirmKey = null; G = null; save(); render();
   };
-  bindDash();
+  bindDash(); animateKpis();
   if (G.phase === 'report') bindReport();
   else if (G.phase === 'event') bindEvent();
   else bindDecisions();
@@ -1037,9 +1717,9 @@ function renderGame() {
 function eventHTML() {
   const e = E.EVENTS.find(x => x.id === G.event);
   return `<div class="event" role="region" aria-label="Événement">
-    <div class="eh">${ICON.info}<div><div class="eyebrow">Événement du trimestre</div><h3>${e.title}</h3></div></div>
+    <div class="eh"><span class="evart">${EV_ICON[e.id] || ICON.info}</span><div><div class="eyebrow">Événement du trimestre</div><h3>${e.title}</h3></div></div>
     <div class="eb"><p>${e.text}</p>
-    <div class="choices">${e.choices.map((c, i) => `<button class="choice" data-choice="${i}"><b>${c.label}</b><span>${c.detail}</span></button>`).join('')}</div>
+    <div class="choices">${e.choices.map((c, i) => `<button class="choice" data-choice="${i}" data-sfx="select"><b>${c.label}</b><span>${c.detail}</span></button>`).join('')}</div>
     <p class="tiny" style="margin-top:10px">Choisissez une option pour accéder aux décisions du trimestre.</p></div></div>`;
 }
 function bindEvent() { app.querySelectorAll('[data-choice]').forEach(b => b.onclick = () => { E.chooseEvent(G, +b.dataset.choice); save(); renderGame(); }); }
@@ -1112,12 +1792,13 @@ function chipFor(st) {
   if (st.ok) return '<span class="chip info">Disponible</span>';
   return '<span class="chip">Non accessible</span>';
 }
+function angelPitch() { return G.angelPitch && G.angelPitch.t === G.t ? G.angelPitch.score : null; }
 function chance(p) { return p >= 0.7 ? 'bonnes' : p >= 0.5 ? 'moyennes' : 'faibles'; }
 const finAmt = { apport: 20000, intelaka: 200000, honneur: 150000, angel: 300000 };
 function financeHTML() {
   const el = E.eligibility(G), sc = S[G.scen];
   const it = (key, title, sub, st, act) => `<div class="fi"><div class="fi-h"><div><b>${title}</b><small>${sub}</small></div>${chipFor(st)}</div>${st.why ? `<div class="why">${st.why}</div>` : ''}${st.ok && act ? `<div class="act">${act}</div>` : ''}</div>`;
-  const pre = E.angelPreMoney(G), inv = finAmt.angel, share = inv / (pre + inv);
+  const ap = angelPitch(), pre = E.angelPreMoney(G, ap), inv = finAmt.angel, share = inv / (pre + inv);
   finAmt.apport = Math.min(finAmt.apport, G.savings) || 0;
   return `<div class="fin">
     ${it('apport', 'Apport complémentaire des associés', `Épargne disponible : ${fmt(G.savings)}`, el.apport,
@@ -1131,7 +1812,8 @@ function financeHTML() {
       `${slider('honneur', 'Montant demandé', 50000, 300000, 10000, finAmt.honneur, fmt)}<span class="small muted">Chances : ${chance(E.honneurProb(G))}</span><button class="btn" data-fin="honneur">Déposer le dossier</button>`)}
     ${it('sarl', 'Transformation en SARL', '6 000 DH de frais ; impôt sur les sociétés ; nécessaire pour accueillir un investisseur', el.sarl, '<button class="btn" data-fin="sarl">Passer en SARL</button>')}
     ${it('angel', 'Business angel', 'Entrée immédiate au capital en échange d’une part de l’entreprise', el.angel,
-      `<select id="f-angel" aria-label="Montant de la levée">${[100000, 200000, 300000, 500000, 800000].map(v => `<option value="${v}" ${v === inv ? 'selected' : ''}>${fmt(v)}</option>`).join('')}</select>
+      ap == null ? `<span class="small muted">L’investisseur veut d’abord vous entendre : trois questions, comme dans un vrai pitch (module VI). Votre prestation fixe la valorisation qu’il propose.</span><button class="btn primary" data-fin="pitch" data-sfx="select">Pitcher devant l’investisseur</button>` :
+      `<span class="chip gold">Pitch : ${Math.round(ap * 20)}/20</span><select id="f-angel" aria-label="Montant de la levée">${[100000, 200000, 300000, 500000, 800000].map(v => `<option value="${v}" ${v === inv ? 'selected' : ''}>${fmt(v)}</option>`).join('')}</select>
        <span class="small" id="angelTxt">Valorisation avant levée : <b class="num">${fmt(pre)}</b> · vous cédez <b class="num">${pct(share, 1)}</b></span>
        <button class="btn ${confirmKey === 'angel' ? 'danger' : ''}" data-fin="angel">${confirmKey === 'angel' ? 'Confirmer la cession' : 'Accepter l’offre'}</button>`)}
   </div>`;
@@ -1177,7 +1859,7 @@ function bindDecisions() {
   });
   panel.addEventListener('change', e => {
     if (e.target.id === 'f-apport') finAmt.apport = +e.target.value;
-    if (e.target.id === 'f-angel') { finAmt.angel = +e.target.value; confirmKey = null; const pre = E.angelPreMoney(G); $('#angelTxt').innerHTML = `Valorisation avant levée : <b class="num">${fmt(pre)}</b> · vous cédez <b class="num">${pct(finAmt.angel / (pre + finAmt.angel), 1)}</b>`; }
+    if (e.target.id === 'f-angel') { finAmt.angel = +e.target.value; confirmKey = null; const pre = E.angelPreMoney(G, angelPitch()); $('#angelTxt').innerHTML = `Valorisation avant levée : <b class="num">${fmt(pre)}</b> · vous cédez <b class="num">${pct(finAmt.angel / (pre + finAmt.angel), 1)}</b>`; }
   });
   panel.querySelectorAll('[data-step]').forEach(b => b.onclick = () => {
     const k = b.dataset.step; G.dec[k] = Math.max(0, Math.min(k === 'sales' ? 8 : 12, G.dec[k] + +b.dataset.dir));
@@ -1188,19 +1870,23 @@ function bindDecisions() {
   });
   panel.querySelectorAll('[data-fin]').forEach(b => b.onclick = () => {
     const f = b.dataset.fin, y = window.scrollY;
-    if (f === 'apport') E.actApport(G, finAmt.apport);
+    if (f === 'pitch') return openPitch({ ctx: 'angel', n: 3, title: 'Pitch devant un business angel', canQuit: true, onDone: sc => { G.angelPitch = { t: G.t, score: sc }; const fresh = E.checkBadges(G); save(); renderGame(); window.scrollTo({ top: y }); showBadges(fresh); } });
+    if (f === 'apport') { E.actApport(G, finAmt.apport); FX.play('coin'); }
     if (f === 'incub') E.actIncub(G);
     if (f === 'sarl') E.actSARL(G);
     if (f === 'intelaka') E.actIntelaka(G, finAmt.intelaka);
     if (f === 'techStart') E.actTechStart(G);
     if (f === 'honneur') E.actHonneur(G, finAmt.honneur);
-    if (f === 'angel') { if (confirmKey !== 'angel') { confirmKey = 'angel'; renderGame(); window.scrollTo({ top: y }); return; } confirmKey = null; E.actAngel(G, finAmt.angel); }
+    if (f === 'angel') { if (confirmKey !== 'angel') { confirmKey = 'angel'; renderGame(); window.scrollTo({ top: y }); return; } confirmKey = null; E.actAngel(G, finAmt.angel, angelPitch()); FX.play('coin'); }
     save(); renderGame(); window.scrollTo({ top: y });
   });
   $('#validate').onclick = () => {
-    G = E.endQuarter(G); save();
+    G = E.endQuarter(G); const fresh = E.checkBadges(G); save();
     window.scrollTo({ top: 0 });
     render();
+    const R = lastR();
+    FX.play(G.failed ? 'fail' : R.result >= 0 ? 'coin' : R.cash < 0 ? 'alert' : 'mid');
+    setTimeout(() => showBadges(fresh), 350);
   };
   updatePanel();
 }
@@ -1230,10 +1916,10 @@ function reportHTML() {
       <tr class="tot"><td>Résultat net</td><td class="num ${R.result < 0 ? 'neg' : ''}">${R.result < 0 ? '−' : ''}${fmtN(Math.abs(R.result))}</td></tr></tbody></table>
       <p class="tiny" style="margin-top:8px">Encaissé ce trimestre : ${fmt(R.collected)}. ${sc.delay ? `Une partie des ventes (${pct(sc.delay)}) est encaissée au trimestre suivant.` : ''} Remboursements d’emprunt : ${fmt(R.principal)}.</p>
     </div>
-    <div class="go" style="padding-top:16px"><button class="btn primary big" id="next">Passer au trimestre T${R.t + 1}</button></div>
+    <div class="go" style="padding-top:16px"><button class="btn primary big" id="next" data-sfx="none">Passer au trimestre T${R.t + 1}</button></div>
   </div>`;
 }
-function bindReport() { $('#next').onclick = () => { E.nextQuarter(G); save(); window.scrollTo({ top: 0 }); renderGame(); }; }
+function bindReport() { $('#next').onclick = () => { E.nextQuarter(G); save(); window.scrollTo({ top: 0 }); renderGame(); FX.quarterIntro(G.t, introLines(), cueQuarter); }; }
 
 /* ---------- tableau de bord ---------- */
 const CH = {}; let CW = 560;
@@ -1391,6 +2077,18 @@ function renderEnd() {
   </div>
   <div class="end-hero" style="margin-top:18px">
     <div class="card pad stack">
+      <h3>Compétences du cours mobilisées</h3>
+      <p class="small muted">Lecture pédagogique de vos décisions, module par module (sur 100).</p>
+      <div class="comp">${E.competences(G).map(([m, n, v]) => `<span><b style="text-align:left;font-family:inherit;font-weight:600">${m}</b><br><span class="tiny">${n}</span></span><div class="gauge"><i style="width:${Math.round(v * 100)}%"></i></div><b>${Math.round(v * 100)}</b>`).join('')}</div>
+      ${G.demo ? `<div class="row" style="gap:12px;margin-top:6px"><span class="stars" aria-hidden="true">${stars(G.demo.score)}</span><span><b>Demo Day : ${G.demo.note}/20</b><br><span class="small muted">Atelier de lancement : ${Math.round((G.bmc ?? 0.5) * 100)}/100</span></span></div>` : `<p class="small muted">Demo Day non présenté · atelier de lancement : ${Math.round((G.bmc ?? 0.5) * 100)}/100</p>`}
+    </div>
+    <div class="card pad stack">
+      <h3>Succès débloqués · ${(G.badges || []).length}/${E.BADGES.length}</h3>
+      <div class="badges">${E.BADGES.map(b => { const ok = (G.badges || []).includes(b.id); return `<div class="badge ${ok ? '' : 'off'}" title="${esc(b.d)}">${MEDAL(b.m.replace('Module ', ''), !ok)}<div><b>${esc(b.name)}</b><span>${esc(b.m)}</span></div></div>`; }).join('')}</div>
+    </div>
+  </div>
+  <div class="end-hero" style="margin-top:18px">
+    <div class="card pad stack">
       <h3>Fiche de résultat</h3>
       <p class="small muted">À coller dans votre rapport ou à envoyer à votre enseignant.</p>
       <textarea class="fiche" id="fiche" readonly>${esc(E.summaryText(G))}</textarea>
@@ -1427,8 +2125,8 @@ function renderEnd() {
     saveHistory();
   }
   $('#seeBoard').onclick = () => { view = 'board'; render(); window.scrollTo({ top: 0 }); };
-  $('#replay').onclick = () => { const c = { scen: G.scen, code: G.code, equipe: G.equipe, apport: cfg.apport, statut: cfg.statut, incub: cfg.incub }; G = E.newGame(c); E.startQuarter(G); pub = { state: 'idle', msg: '' }; save(); render(); window.scrollTo({ top: 0 }); };
-  $('#newgame').onclick = () => { G = null; pub = { state: 'idle', msg: '' }; save(); render(); window.scrollTo({ top: 0 }); };
+  $('#replay').onclick = () => { const c = { scen: G.scen, code: G.code, equipe: G.equipe, apport: cfg.apport, statut: cfg.statut, incub: cfg.incub }; G = E.newGame(c); pub = { state: 'idle', msg: '' }; kpiPrev = null; save(); render(); window.scrollTo({ top: 0 }); };
+  $('#newgame').onclick = () => { G = null; kpiPrev = null; pub = { state: 'idle', msg: '' }; save(); render(); window.scrollTo({ top: 0 }); };
 }
 
 /* ---------- classement partagé ---------- */
@@ -1644,6 +2342,12 @@ function renderRules() {
   <div class="topbar"><h2>Règles du jeu et dispositifs de financement</h2></div>
   <div class="rules">
     <div class="card pad"><h3>Objectif</h3><p>Créer la plus grande valeur possible pour les deux fondateurs à la fin du trimestre T12, sans jamais tomber en cessation de paiements. La valeur finale est le revenu récurrent annuel multiplié par un coefficient qui dépend du secteur et de la croissance de la dernière année, plus la trésorerie et les créances, moins les dettes, au prorata de la part détenue par les fondateurs.</p></div>
+    <div class="card pad"><h3>Le cours dans le jeu</h3><ul>
+      <li><b>Atelier de lancement</b> (modules II et III) : problème, client prioritaire et blocs du Business Model Canvas. La note du canevas agit sur la conversion des prospects, les départs de clients, les chances de financement et la valorisation.</li>
+      <li><b>Salma, conseillère de l’incubateur</b> : chaque trimestre, un conseil relié au module du cours concerné (trésorerie, prix, LTV/CAC, capacité…).</li>
+      <li><b>Pitch investisseur</b> (module VI) : trois questions avant toute offre d’un business angel ; votre note fait varier la valorisation de −25 % à +25 %.</li>
+      <li><b>Demo Day</b> : cinq questions du jury à la fin de la partie, notées sur 20, et un bilan des compétences par module.</li>
+      <li><b>Succès</b> : ${E.BADGES.length} jalons à débloquer, chacun rattaché à un module.</li></ul></div>
     <div class="card pad"><h3>Déroulement d’un trimestre</h3><ul>
       <li>Les réponses aux dossiers de financement déposés au trimestre précédent arrivent.</li>
       <li>Un événement peut survenir : sécheresse, concurrent, grand compte, panne… Certains imposent un choix.</li>
@@ -1672,9 +2376,11 @@ function renderRules() {
 }
 
 /* ---------- démarrage ---------- */
+{ const sb = document.getElementById('snd'); if (sb) { sb.onclick = () => FX.toggle(); FX.syncBtn(); } }
 render();
 initShared();
 let rsz; window.addEventListener('resize', () => { clearTimeout(rsz); rsz = setTimeout(() => { if ($('#dash') && dashTab === 'charts' && G && G.hist.length) bindDash(); }, 200); });
+
 
 })();
 </script>
