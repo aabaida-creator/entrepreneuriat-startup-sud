@@ -406,7 +406,7 @@ canvas.confetti{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:n
   <div class="wrap">
     <div class="brand">
       <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="8" fill="#FFFFFF" fill-opacity=".1"/><path d="M7 24 L13 17 L18 20 L27 10" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="27" cy="10" r="2.6" fill="#8FA7C7"/></svg>
-      <div><b>Start-up Sud</b><small>Simulation d’entrepreneuriat · FEGG Guelmim · Université Ibn Zohr</small></div>
+      <div><b>Start-up Sud</b><small>Simulation d’entrepreneuriat · EST Guelmim · UIZ</small></div>
     </div>
     <nav class="tabs" aria-label="Sections">
       <button data-nav="play" aria-current="page">Jouer</button>
@@ -954,7 +954,7 @@ function summaryText(s) {
 }
 
 /* Code de contrôle : résultat encodé + empreinte, pour le classement établi par l’enseignant */
-const TOKEN_SALT = 'FEGG-SS-2026';
+const TOKEN_SALT = 'ESTG-SS-2026';
 function b64enc(str) { return (typeof btoa === 'function' ? btoa(unescape(encodeURIComponent(str))) : Buffer.from(str, 'utf8').toString('base64')).replace(/=+$/, ''); }
 function b64dec(str) { const pad = str + '==='.slice((str.length + 3) % 4); return typeof atob === 'function' ? decodeURIComponent(escape(atob(pad))) : Buffer.from(pad, 'base64').toString('utf8'); }
 /* colonnes du détail trimestriel (ordre fixe) */
